@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wander Auto Gas Design System</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/logo/favicon/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/logo/favicon/favicon-48x48.png">
+  <link rel="shortcut icon" href="../assets/logo/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/logo/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/logo/favicon/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: var(--space-0);
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-leading);
+      letter-spacing: var(--text-body-tracking);
+      color: var(--text-body);
+      background-color: var(--surface-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      margin-top: var(--space-0);
+      color: var(--text-heading);
+    }
+
+    p {
+      margin-top: var(--space-0);
+      max-width: 72ch;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      margin-inline: auto;
+      padding-inline: var(--space-16);
+    }
+
+    .site-header {
+      position: sticky;
+      top: var(--space-0);
+      z-index: 20;
+      background-color: var(--surface-page);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: var(--space-16);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 32px;
+      width: auto;
+    }
+
+    .slash-motif {
+      color: var(--color-accent-600);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .nav-mobile {
+      position: relative;
+    }
+
+    .nav-mobile summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-8) var(--space-16);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      background-color: var(--surface-raised);
+      color: var(--text-heading);
+      font-weight: 600;
+      font-size: var(--text-body-sm-size);
+      cursor: pointer;
+    }
+
+    .nav-mobile summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nav-mobile-panel {
+      position: absolute;
+      right: var(--space-0);
+      top: calc(100% + var(--space-8));
+      min-width: 220px;
+      padding: var(--space-8);
+      background-color: var(--surface-raised);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .nav-mobile-panel a,
+    .nav-desktop a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-16);
+      border-radius: var(--radius-md);
+      font-size: var(--text-body-sm-size);
+      font-weight: 500;
+      color: var(--text-body);
+      transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+    }
+
+    .nav-mobile-panel a:hover,
+    .nav-desktop a:hover {
+      background-color: var(--surface-sunken);
+      color: var(--text-heading);
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .section {
+      padding-block: var(--space-48);
+    }
+
+    .section-sunken {
+      background-color: var(--surface-sunken);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-32);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 800;
+      font-size: var(--text-h2-size);
+      line-height: var(--text-h2-leading);
+      letter-spacing: var(--text-h2-tracking);
+      margin-bottom: var(--space-8);
+    }
+
+    .section-lead {
+      color: var(--text-body);
+      font-size: var(--text-body-size);
+    }
+
+    .hero-wrap {
+      padding-block: var(--space-24) var(--space-48);
+    }
+
+    .hero {
+      background: var(--surface-swoosh);
+      color: var(--color-neutral-100);
+      border-radius: var(--radius-xl);
+      padding: var(--space-32) var(--space-24);
+      box-shadow: var(--shadow-lg);
+      animation: hero-enter var(--duration-slow) var(--ease-out) both;
+    }
+
+    @keyframes hero-enter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: var(--text-h1-size);
+      line-height: var(--text-h1-leading);
+      letter-spacing: var(--text-display-tracking);
+      color: var(--color-white);
+      margin-bottom: var(--space-16);
+      max-width: 18ch;
+    }
+
+    .hero-copy {
+      color: var(--color-neutral-100);
+      margin-bottom: var(--space-24);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-16);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-16);
+    }
+
+    .swatch-group {
+      margin-bottom: var(--space-32);
+    }
+
+    .swatch-group-title {
+      font-family: var(--font-body);
+      font-size: var(--text-h4-size);
+      line-height: var(--text-h4-leading);
+      font-weight: 700;
+      margin-bottom: var(--space-16);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-16);
+    }
+
+    .swatch {
+      background-color: var(--surface-raised);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .swatch-color {
+      height: 72px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .swatch-meta {
+      padding: var(--space-16);
+    }
+
+    .swatch-name {
+      display: block;
+      font-weight: 600;
+      font-size: var(--text-body-sm-size);
+      color: var(--text-heading);
+    }
+
+    .swatch-token {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--text-caption-size);
+      color: var(--text-muted);
+      margin-top: var(--space-4);
+    }
+
+    .type-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-24);
+    }
+
+    .type-row {
+      padding: var(--space-24);
+      background-color: var(--surface-raised);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: var(--text-caption-size);
+      color: var(--text-muted);
+      margin-bottom: var(--space-8);
+    }
+
+    .sample-display {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: var(--text-display-size);
+      line-height: var(--text-display-leading);
+      letter-spacing: var(--text-display-tracking);
+      color: var(--text-heading);
+    }
+
+    .sample-h1 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 800;
+      font-size: var(--text-h1-size);
+      line-height: var(--text-h1-leading);
+      letter-spacing: var(--text-h1-tracking);
+      color: var(--text-heading);
+    }
+
+    .sample-h2 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 800;
+      font-size: var(--text-h2-size);
+      line-height: var(--text-h2-leading);
+      letter-spacing: var(--text-h2-tracking);
+      color: var(--text-heading);
+    }
+
+    .sample-h3 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--text-h3-size);
+      line-height: var(--text-h3-leading);
+      color: var(--text-heading);
+    }
+
+    .sample-body {
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-leading);
+      color: var(--text-body);
+    }
+
+    .sample-mono {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-h4-size);
+      color: var(--text-heading);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scale-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+
+    .scale-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-16);
+    }
+
+    .scale-label {
+      min-width: 96px;
+      font-family: var(--font-mono);
+      font-size: var(--text-caption-size);
+      color: var(--text-muted);
+    }
+
+    .scale-bar {
+      height: 16px;
+      background-color: var(--color-brand-700);
+      border-radius: var(--radius-sm);
+    }
+
+    .radius-card {
+      padding: var(--space-24);
+      background-color: var(--surface-raised);
+      border: 1px solid var(--surface-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 120px;
+    }
+
+    .radius-sm { border-radius: var(--radius-sm); }
+    .radius-md { border-radius: var(--radius-md); }
+    .radius-lg { border-radius: var(--radius-lg); }
+    .radius-xl { border-radius: var(--radius-xl); }
+    .radius-full { border-radius: var(--radius-full); align-items: center; justify-content: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-8) var(--space-24);
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--text-body-size);
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-8) var(--space-16);
+      font-size: var(--text-body-sm-size);
+    }
+
+    .btn-lg {
+      min-height: 52px;
+      padding: var(--space-16) var(--space-32);
+    }
+
+    .btn-primary {
+      background-color: var(--action-primary);
+      color: var(--text-on-brand);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--action-primary-hover);
+    }
+
+    .btn-accent {
+      background-color: var(--action-accent);
+      color: var(--text-on-accent);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--action-accent-hover);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      border-color: var(--surface-border);
+      color: var(--text-heading);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-sunken);
+    }
+
+    .btn-ghost-on-dark {
+      background-color: transparent;
+      border-color: var(--color-brand-300);
+      color: var(--color-white);
+    }
+
+    .btn-ghost-on-dark:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-16);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-4) var(--space-16);
+      border-radius: var(--radius-full);
+      font-size: var(--text-body-sm-size);
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-brand {
+      background-color: var(--color-brand-100);
+      color: var(--color-brand-900);
+    }
+
+    .badge-accent {
+      background-color: var(--color-accent-100);
+      color: var(--color-accent-700);
+    }
+
+    .badge-neutral {
+      background-color: var(--color-neutral-100);
+      color: var(--color-neutral-900);
+      border-color: var(--color-neutral-200);
+    }
+
+    .badge-success {
+      background-color: color-mix(in srgb, var(--color-success) 12%, var(--surface-page));
+      color: var(--color-success);
+    }
+
+    .badge-warning {
+      background-color: color-mix(in srgb, var(--color-warning) 12%, var(--surface-page));
+      color: var(--color-warning);
+    }
+
+    .alert-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-16);
+      margin-top: var(--space-32);
+    }
+
+    .alert {
+      padding: var(--space-16) var(--space-24);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--surface-border);
+      border-left-width: 4px;
+      background-color: var(--surface-raised);
+    }
+
+    .alert-title {
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: var(--space-4);
+    }
+
+    .alert-success { border-left-color: var(--color-success); }
+    .alert-warning { border-left-color: var(--color-warning); }
+    .alert-error { border-left-color: var(--color-error); }
+    .alert-info { border-left-color: var(--color-info); }
+
+    .card {
+      background-color: var(--surface-raised);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-24);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-16);
+    }
+
+    .card-title {
+      font-size: var(--text-h4-size);
+      line-height: var(--text-h4-leading);
+      font-weight: 700;
+      margin-bottom: var(--space-8);
+    }
+
+    .price-tag {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-h4-size);
+      color: var(--text-heading);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-panel {
+      max-width: 640px;
+      background-color: var(--surface-raised);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-24);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+      margin-bottom: var(--space-24);
+    }
+
+    .field-label {
+      font-weight: 600;
+      font-size: var(--text-body-sm-size);
+      color: var(--text-heading);
+    }
+
+    .field-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-8) var(--space-16);
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      color: var(--text-heading);
+      background-color: var(--surface-page);
+      border: 1px solid var(--color-neutral-300);
+      border-radius: var(--radius-md);
+      transition: border-color var(--duration-fast) var(--ease-out);
+    }
+
+    textarea.field-control {
+      min-height: 112px;
+      padding-block: var(--space-16);
+      resize: vertical;
+    }
+
+    .field-help {
+      font-size: var(--text-body-sm-size);
+      color: var(--text-muted);
+    }
+
+    .field-error .field-control {
+      border-color: var(--color-error);
+    }
+
+    .field-error-text {
+      font-size: var(--text-body-sm-size);
+      font-weight: 500;
+      color: var(--color-error);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-raised);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: var(--space-16);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    th {
+      font-size: var(--text-body-sm-size);
+      font-weight: 700;
+      color: var(--text-heading);
+      background-color: var(--surface-sunken);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .table-note {
+      margin-top: var(--space-16);
+      font-size: var(--text-body-sm-size);
+      color: var(--text-muted);
+    }
+
+    .dark-preview {
+      background-color: var(--surface-page);
+      color: var(--text-body);
+      border-radius: var(--radius-xl);
+      padding: var(--space-32) var(--space-24);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .dark-panel {
+      background-color: var(--surface-raised);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-24);
+    }
+
+    .site-footer {
+      background-color: var(--surface-sunken);
+      border-top: 1px solid var(--surface-border);
+      padding-block: var(--space-48);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-32);
+    }
+
+    .footer-heading {
+      font-weight: 700;
+      font-size: var(--text-body-sm-size);
+      color: var(--text-heading);
+      margin-bottom: var(--space-16);
+    }
+
+    .footer-list {
+      list-style: none;
+      padding: var(--space-0);
+      margin: var(--space-0);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .footer-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--text-body);
+    }
+
+    .footer-list a:hover {
+      color: var(--text-heading);
+      text-decoration: underline;
+    }
+
+    @media (min-width: 480px) {
+      .swatch-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: var(--space-32);
+      }
+
+      .brand-logo {
+        height: 40px;
+      }
+
+      .nav-mobile {
+        display: none;
+      }
+
+      .nav-desktop {
+        display: flex;
+      }
+
+      .hero {
+        padding: var(--space-56) var(--space-48);
+      }
+
+      .hero-title {
+        font-size: var(--text-display-size);
+        line-height: var(--text-display-leading);
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .swatch-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        max-width: var(--container-max);
+      }
+
+      .section {
+        padding-block: var(--space-64);
+      }
+
+      .swatch-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .hero {
+        padding: var(--space-64);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-mark" href="#hero">
+        <img class="brand-logo" src="../assets/logo/logo-horizontal.svg" alt="Wander Auto Gas" width="1240" height="340">
+      </a>
+      <details class="nav-mobile">
+        <summary>Menu</summary>
+        <nav class="nav-mobile-panel" aria-label="Mobile navigation">
+          <a href="#color">Color</a>
+          <a href="#typography">Typography</a>
+          <a href="#spacing">Spacing</a>
+          <a href="#buttons">Buttons</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+      </details>
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#color">Color</a>
+        <a href="#typography">Typography</a>
+        <a href="#spacing">Spacing</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-wrap" id="hero">
+      <div class="container">
+        <section class="hero">
+          <h1 class="hero-title">Speed with trust for every LPG conversion <span class="slash-motif" aria-hidden="true">///</span></h1>
+          <p class="hero-copy">
+            Wander Auto Gas builds and services automotive LPG systems with clear pricing, factory-grade diagnostics, and straightforward maintenance.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent btn-lg" href="#form">Book a quote</a>
+            <a class="btn btn-ghost-on-dark btn-lg" href="#services">View services</a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="section" id="color">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Color system</h2>
+          <p class="section-lead">Navy anchors primary actions and structural surfaces. Red is reserved for accents, secondary calls to action, and error states.</p>
+        </div>
+
+        <div class="swatch-group">
+          <h3 class="swatch-group-title">Brand navy ramp</h3>
+          <div class="swatch-grid">
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-brand-950);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Brand 950</span>
+                <span class="swatch-token">--color-brand-950</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-brand-900);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Brand 900</span>
+                <span class="swatch-token">--color-brand-900</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-brand-800);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Brand 800</span>
+                <span class="swatch-token">--color-brand-800</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-brand-700);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Brand 700</span>
+                <span class="swatch-token">--color-brand-700</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-brand-600);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Brand 600</span>
+                <span class="swatch-token">--color-brand-600</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-brand-500);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Brand 500</span>
+                <span class="swatch-token">--color-brand-500</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-brand-300);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Brand 300</span>
+                <span class="swatch-token">--color-brand-300</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-brand-100);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Brand 100</span>
+                <span class="swatch-token">--color-brand-100</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-brand-50);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Brand 50</span>
+                <span class="swatch-token">--color-brand-50</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swatch-group">
+          <h3 class="swatch-group-title">Accent red and ink</h3>
+          <div class="swatch-grid">
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-accent-700);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Accent 700</span>
+                <span class="swatch-token">--color-accent-700</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-accent-600);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Accent 600</span>
+                <span class="swatch-token">--color-accent-600</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-accent-500);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Accent 500</span>
+                <span class="swatch-token">--color-accent-500</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-accent-100);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Accent 100</span>
+                <span class="swatch-token">--color-accent-100</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-ink);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Ink</span>
+                <span class="swatch-token">--color-ink</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swatch-group">
+          <h3 class="swatch-group-title">Neutrals and semantic states</h3>
+          <div class="swatch-grid">
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-neutral-900);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Neutral 900</span>
+                <span class="swatch-token">--color-neutral-900</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-neutral-700);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Neutral 700</span>
+                <span class="swatch-token">--color-neutral-700</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-neutral-500);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Neutral 500</span>
+                <span class="swatch-token">--color-neutral-500</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-neutral-200);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Neutral 200</span>
+                <span class="swatch-token">--color-neutral-200</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-neutral-50);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Neutral 50</span>
+                <span class="swatch-token">--color-neutral-50</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-success);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Success</span>
+                <span class="swatch-token">--color-success</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-warning);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Warning</span>
+                <span class="swatch-token">--color-warning</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-error);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Error</span>
+                <span class="swatch-token">--color-error</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background-color: var(--color-info);"></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">Info</span>
+                <span class="swatch-token">--color-info</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sunken" id="typography">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Typography</h2>
+          <p class="section-lead">Archivo italic drives display headlines. Inter handles all interface copy. JetBrains Mono formats prices, measurements, and plate numbers.</p>
+        </div>
+
+        <div class="type-stack">
+          <div class="type-row">
+            <div class="type-meta">Display — Archivo Italic 900 — 3.5rem / 1.05</div>
+            <div class="sample-display">Clean fuel performance</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta">Heading 1 — Archivo Italic 800 — 2.5rem / 1.1</div>
+            <div class="sample-h1">Sequential LPG injection</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta">Heading 2 — Archivo Italic 800 — 2rem / 1.15</div>
+            <div class="sample-h2">Workshop inspection standards</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta">Heading 3 — Inter 700 — 1.5rem / 1.25</div>
+            <div class="sample-h3">Diagnostic pressure and leak check</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta">Body — Inter 400 — 1rem / 1.6</div>
+            <p class="sample-body">Every conversion includes multi-point calibration, electronic control unit mapping, and a complete road test before handover.</p>
+          </div>
+          <div class="type-row">
+            <div class="type-meta">Data — JetBrains Mono 600 — tabular numerals</div>
+            <div class="sample-mono">RD$ 38,500 &middot; 60 L &middot; A948210</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="spacing">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Spacing and radius</h2>
+          <p class="section-lead">Spacing follows a base-8 scale with a 4px half-step for hairline offsets. Border radius scales with container hierarchy.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 class="card-title">Spacing scale</h3>
+            <div class="scale-list">
+              <div class="scale-item"><span class="scale-label">--space-4</span><div class="scale-bar" style="width: var(--space-4);"></div></div>
+              <div class="scale-item"><span class="scale-label">--space-8</span><div class="scale-bar" style="width: var(--space-8);"></div></div>
+              <div class="scale-item"><span class="scale-label">--space-16</span><div class="scale-bar" style="width: var(--space-16);"></div></div>
+              <div class="scale-item"><span class="scale-label">--space-24</span><div class="scale-bar" style="width: var(--space-24);"></div></div>
+              <div class="scale-item"><span class="scale-label">--space-32</span><div class="scale-bar" style="width: var(--space-32);"></div></div>
+              <div class="scale-item"><span class="scale-label">--space-48</span><div class="scale-bar" style="width: var(--space-48);"></div></div>
+              <div class="scale-item"><span class="scale-label">--space-64</span><div class="scale-bar" style="width: var(--space-64);"></div></div>
+              <div class="scale-item"><span class="scale-label">--space-96</span><div class="scale-bar" style="width: var(--space-96);"></div></div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="radius-card radius-sm">
+              <strong>Small (8px)</strong>
+              <span class="swatch-token">--radius-sm</span>
+            </div>
+            <div class="radius-card radius-md">
+              <strong>Medium (12px)</strong>
+              <span class="swatch-token">--radius-md</span>
+            </div>
+            <div class="radius-card radius-lg">
+              <strong>Large (20px)</strong>
+              <span class="swatch-token">--radius-lg</span>
+            </div>
+            <div class="radius-card radius-xl">
+              <strong>Extra large (28px)</strong>
+              <span class="swatch-token">--radius-xl</span>
+            </div>
+            <div class="radius-card radius-full">
+              <strong>Full pill (9999px)</strong>
+              <span class="swatch-token">--radius-full</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sunken" id="buttons">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Buttons</h2>
+          <p class="section-lead">Labels state the exact action. All buttons meet a 44px minimum touch target height.</p>
+        </div>
+
+        <div class="card">
+          <div class="cluster">
+            <button class="btn btn-primary" type="button">Book a quote</button>
+            <button class="btn btn-accent" type="button">Get an estimate</button>
+            <button class="btn btn-ghost" type="button">Check compatibility</button>
+          </div>
+          <div class="cluster">
+            <button class="btn btn-primary btn-sm" type="button">Small action</button>
+            <button class="btn btn-primary" type="button">Medium action</button>
+            <button class="btn btn-primary btn-lg" type="button">Large action</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="badges">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Badges and alerts</h2>
+          <p class="section-lead">Pills mark system status and fuel compatibility. Alerts communicate inspection outcomes clearly.</p>
+        </div>
+
+        <div class="cluster">
+          <span class="badge badge-brand">4-cylinder MPI</span>
+          <span class="badge badge-accent">Priority bay</span>
+          <span class="badge badge-success">Leak test passed</span>
+          <span class="badge badge-warning">Filter due at 15,000 km</span>
+          <span class="badge badge-neutral">Toroidal tank</span>
+        </div>
+
+        <div class="alert-stack">
+          <div class="alert alert-success">
+            <div class="alert-title">System pressure verified</div>
+            <p>Injector rail pressure and vaporizer temperature are within factory specification.</p>
+          </div>
+          <div class="alert alert-warning">
+            <div class="alert-title">Scheduled filter service</div>
+            <p>Replace the gas-phase filter within the next 1,000 km to protect injector flow.</p>
+          </div>
+          <div class="alert alert-error">
+            <div class="alert-title">Sensor calibration required</div>
+            <p>MAP sensor voltage reads out of range. Book a diagnostic bay visit before switching to LPG.</p>
+          </div>
+          <div class="alert alert-info">
+            <div class="alert-title">Tank certification</div>
+            <p>Hydrostatic tank inspection is valid for five years from the installation date.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sunken" id="services">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Service cards</h2>
+          <p class="section-lead">Core workshop offerings presented with clear scope and example starting rates.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <div>
+              <h3 class="card-title">Sequential LPG conversion</h3>
+              <p>Complete multi-point kit installation, toroidal or cylindrical tank mounting, and ECU road mapping.</p>
+            </div>
+            <div>
+              <div class="price-tag">RD$ 38,500</div>
+              <span class="field-help">Example 4-cylinder estimate</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3 class="card-title">Preventive maintenance</h3>
+              <p>Gas and liquid filter replacement, hose inspection, and electronic trim calibration.</p>
+            </div>
+            <div>
+              <div class="price-tag">RD$ 3,200</div>
+              <span class="field-help">Example 15,000 km service</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3 class="card-title">Electronic diagnostics</h3>
+              <p>OBD-II fuel trim analysis, injector flow testing, and pressure regulator troubleshooting.</p>
+            </div>
+            <div>
+              <div class="price-tag">RD$ 1,800</div>
+              <span class="field-help">Example bay inspection</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="form">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Quote request form</h2>
+          <p class="section-lead">Controls use 12px radius, 44px minimum height, explicit labels, and direct error guidance.</p>
+        </div>
+
+        <form class="form-panel" action="#form" method="get">
+          <div class="field">
+            <label class="field-label" for="vehicle-model">Vehicle make and model</label>
+            <input class="field-control" id="vehicle-model" name="vehicle" type="text" placeholder="Hyundai Sonata 2019">
+            <span class="field-help">Include engine size if known (for example, 2.0L or 2.4L).</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="service-type">Service needed</label>
+            <select class="field-control" id="service-type" name="service">
+              <option value="conversion">Sequential LPG conversion</option>
+              <option value="maintenance">Preventive maintenance</option>
+              <option value="diagnostics">Electronic diagnostics</option>
+            </select>
+          </div>
+
+          <div class="field field-error">
+            <label class="field-label" for="phone-input">Phone number</label>
+            <input class="field-control" id="phone-input" name="phone" type="tel" value="809-555" aria-invalid="true" aria-describedby="phone-error">
+            <span class="field-error-text" id="phone-error">Enter a valid 10-digit Dominican phone number.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="notes-input">Symptoms or notes</label>
+            <textarea class="field-control" id="notes-input" name="notes" placeholder="Describe any rough idle, switchover delay, or tank preference."></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Request an estimate</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-sunken" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Example pricing table</h2>
+          <p class="section-lead">Tabular JetBrains Mono figures align cleanly across columns for fast comparison.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Cylinder count</th>
+                <th scope="col">Tank capacity</th>
+                <th scope="col">Estimated time</th>
+                <th scope="col">Example price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Compact MPI Kit</td>
+                <td class="mono-cell">4 cyl</td>
+                <td class="mono-cell">45 L</td>
+                <td class="mono-cell">1 day</td>
+                <td class="mono-cell">RD$ 36,000</td>
+              </tr>
+              <tr>
+                <td>Standard Sedan Kit</td>
+                <td class="mono-cell">4 cyl</td>
+                <td class="mono-cell">60 L</td>
+                <td class="mono-cell">1 day</td>
+                <td class="mono-cell">RD$ 38,500</td>
+              </tr>
+              <tr>
+                <td>SUV V6 Kit</td>
+                <td class="mono-cell">6 cyl</td>
+                <td class="mono-cell">80 L</td>
+                <td class="mono-cell">2 days</td>
+                <td class="mono-cell">RD$ 52,000</td>
+              </tr>
+              <tr>
+                <td>Direct Injection Kit</td>
+                <td class="mono-cell">4 cyl GDI</td>
+                <td class="mono-cell">60 L</td>
+                <td class="mono-cell">2 days</td>
+                <td class="mono-cell">RD$ 64,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">All prices and durations shown above are example values for design system demonstration only.</p>
+      </div>
+    </section>
+
+    <section class="section" id="dark-preview">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Dark surface preview</h2>
+          <p class="section-lead">Applying data-theme="dark" switches surface, border, and text tokens automatically.</p>
+        </div>
+
+        <div class="dark-preview" data-theme="dark">
+          <div class="grid grid-2">
+            <div>
+              <h3 class="section-title">Night bay diagnostics</h3>
+              <p>Dark mode uses Brand 900 as the base page surface, Brand 800 for raised cards, and Neutral 100 for readable body text.</p>
+              <div class="cluster">
+                <button class="btn btn-primary" type="button">Schedule diagnostics</button>
+                <button class="btn btn-ghost-on-dark" type="button">Inspect checklist</button>
+              </div>
+            </div>
+            <div class="dark-panel">
+              <h4 class="card-title">Active bay telemetry</h4>
+              <p>Pressure regulator output steady during highway load simulation.</p>
+              <div class="price-tag">1.25 bar &middot; 68 C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-mark">
+          <span>Wander Auto Gas</span>
+          <span class="slash-motif" aria-hidden="true">///</span>
+        </div>
+        <p>LPG conversion kits, installation, maintenance, and electronic diagnostics.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Design system</div>
+        <ul class="footer-list">
+          <li><a href="#color">Color</a></li>
+          <li><a href="#typography">Typography</a></li>
+          <li><a href="#buttons">Buttons</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-list">
+          <li><a href="tel:+18095550100">+1 (809) 555-0100</a></li>
+          <li><a href="mailto:info@wanderautogas.example">info@wanderautogas.example</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
