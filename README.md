@@ -1,48 +1,56 @@
 # Wander Auto Gas
 
-Design tokens, documentation, a zero-JavaScript HTML/CSS showcase, and the public website for Wander Auto Gas, S.R.L.
+Public website, design tokens, and documentation for Wander Auto Gas, S.R.L.
 
-## Public website
+## Edit business data
 
-Open `site/index.html` in a browser (or serve the project root with any static server). It uses `tokens/tokens.css` and `assets/logo/`, and is specified in `specs/001-wander-auto-gas-site.md`. The savings estimator and quote form run in `site/script.js`; the quote form validates in the browser and opens WhatsApp with a prefilled message.
+Update `business.json` with your real business details:
 
-## Importing the tokens
+- `phone`, `whatsapp` (digits only with country code, e.g. `18095550100`), `email`, `city`, `country`, `hours`, `warrantyMonths`
+- `address` (leave empty `""` to hide the address line on the site)
+- `fuel.regular`, `fuel.glp` (prices per gallon in RD$), and `fuel.dateLabel`
+- `estimatorDefaults` (`monthlyKm`, `kmPerGallon`, `extraGlpPercent`, `conversionCost`)
+- `services` and `vehiclePrices` (starting prices in RD$)
+- Set `isSample` to `false` once you replace the example prices and contact details; this removes the example disclaimer near the pricing table and footer
 
-Link `tokens/tokens.css` before your application stylesheet:
+## Build and test
 
-```html
-<link rel="stylesheet" href="../tokens/tokens.css">
+Requires Node.js (with native TypeScript type stripping) and the installed dev dependencies:
+
+```sh
+npm run build
+npm test
+npm run typecheck
+npm run lint
+npm run e2e
+npm run pdf
 ```
 
-Light theme values are defined on `:root`. To activate dark mode on the page or an isolated container, add `data-theme="dark"`:
+- `npm run build` reads `business.json`, computes the hero and estimator defaults through `src/estimator.ts`, bundles `src/main.ts`, copies fonts (`@fontsource`, `latin` and `latin-ext`) and images without network access, and writes:
+  - `dist/site/` — ready-to-deploy static website using relative paths (works from `file://` and from any sub-path)
+  - `dist/wander-auto-gas-standalone.html` — single self-contained HTML file with fonts, CSS, JS, favicons, and logos inlined
+- `npm run pdf` renders `dist/wander-auto-gas.pdf` from `dist/wander-auto-gas-standalone.html` (Letter, 10 mm margins, expanded FAQ answers).
+- `npm test` runs unit tests for the estimator and quote validation (`src/*.test.ts`).
+- `npm run e2e` builds and runs Playwright checks (responsive overflow, axe WCAG AA in light and dark, estimator, quote form, mobile menu, dark preference, console errors, and no external requests).
 
-```html
-<section data-theme="dark">
-  ...
-</section>
-```
+## Publish
 
-## Token naming
+Upload the contents of `dist/site/` to any static web host (Netlify, Cloudflare Pages, GitHub Pages, or a sub-path on an existing server). Do not upload `site/` directly, because `site/index.html` is a template.
 
-Tokens follow a category-role-scale hierarchy:
+## Design tokens
 
-- **Color primitives**: `--color-brand-950` through `--color-brand-50`, `--color-accent-700` through `--color-accent-50`, `--color-neutral-900` through `--color-neutral-50`, `--color-ink`, `--color-white`, and semantic `--color-success`, `--color-warning`, `--color-error`, `--color-info`.
-- **Theme-aware semantics**: `--surface-page`, `--surface-raised`, `--surface-sunken`, `--surface-border`, `--surface-swoosh`, `--text-heading`, `--text-body`, `--text-muted`, `--action-primary`, `--action-accent`, `--focus-ring`.
-- **Typography**: `--font-display`, `--font-body`, `--font-mono`, plus `--text-{scale}-size`, `--text-{scale}-leading`, and `--text-{scale}-tracking`.
-- **Layout & rhythm**: `--space-{n}` (base-8 scale), `--radius-{sm|md|lg|xl|full}`, `--shadow-{sm|md|lg}`, `--duration-{fast|base|slow}`, `--ease-out`, `--breakpoint-{sm|md|lg|xl}`, `--container-max`.
+Light theme values are defined on `:root` and `[data-theme="light"]` in `tokens/tokens.css`. Dark theme values are defined on `[data-theme="dark"]` and apply automatically under `prefers-color-scheme: dark` until the visitor picks a theme.
 
-## How to add a token
+- **Color primitives**: `--color-brand-950` through `--color-brand-50`, `--color-accent-700` through `--color-accent-300`, `--color-neutral-900` through `--color-neutral-50`, `--color-ink`, `--color-white`, and semantic `--color-success`, `--color-warning`, `--color-error`, `--color-info`.
+- **Theme-aware semantics**: `--surface-page`, `--surface-raised`, `--surface-sunken`, `--surface-border`, `--surface-swoosh`, `--text-heading`, `--text-body`, `--text-muted`, `--text-accent`, `--text-error`, `--action-primary`, `--action-accent`, `--focus-ring`.
+- **Typography**: `--font-display` (Archivo italic), `--font-body` (Inter), `--font-mono` (JetBrains Mono), loaded locally from `@fontsource`.
 
-1. Add the token to `tokens/tokens.json` using W3C DTCG format (`$value` and `$type`).
-2. Add the matching CSS custom property to `tokens/tokens.css` under `:root` (and under `[data-theme="dark"]` if the value changes between themes).
-3. Document the token's purpose and usage rules in `DESIGN.md`.
-4. Validate `tokens/tokens.json` with `python -m json.tool tokens/tokens.json`.
+To add or change a token:
 
-## Versioning
+1. Update `tokens/tokens.json` (W3C DTCG format).
+2. Update `tokens/tokens.css` under `:root` / `[data-theme="light"]` / `[data-theme="dark"]` / `@media (prefers-color-scheme: dark)`.
+3. Document the change in `DESIGN.md`.
 
-This system follows Semantic Versioning (`MAJOR.MINOR.PATCH`):
+## Legacy files
 
-- **Current version**: `1.0.0`
-- **PATCH**: Visual refinements or documentation fixes that do not rename or remove tokens.
-- **MINOR**: New tokens, components, or theme overrides that remain backward-compatible.
-- **MAJOR**: Renamed or removed tokens, or breaking changes to spacing/typography scales.
+`site/script.js` and `tools/*.py` remain in place until the owner confirms their removal.

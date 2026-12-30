@@ -46,8 +46,8 @@ not a finite positive number; extra or cost negative or not finite),
 Extra consumption and conversion cost may be zero.
 
 Defaults: 2000 km, 35 km/gal, RD$ 317.50 gasoline regular, RD$ 135.20 GLP,
-15 % extra, RD$ 45,000. Expected: gasoline RD$ 18,143, GLP RD$ 8,884,
-monthly RD$ 9,259, yearly RD$ 111,103, payback 4.9 months (display rounds each
+15 % extra, RD$ 45,000. Expected: gasoline RD$ 18,143, GLP RD$ 8,885,
+monthly RD$ 9,258, yearly RD$ 111,099, payback 4.9 months (display rounds each
 value from the unrounded numbers).
 
 Prices are those announced for 19–25 December 2026 and the page says so, with a

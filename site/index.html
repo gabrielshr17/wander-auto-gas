@@ -3,32 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wander Auto Gas — Conversión a GLP, diagnóstico y mantenimiento en República Dominicana</title>
-  <meta name="description" content="Convierte tu vehículo a GLP, recibe diagnóstico y mantenimiento certificados y reduce tus gastos de combustible. Wander Auto Gas, Santo Domingo, República Dominicana.">
+  <title>{{businessName}} — Conversión a GLP, diagnóstico y mantenimiento en {{city}}</title>
+  <meta name="description" content="Convierte tu vehículo a GLP, recibe diagnóstico y mantenimiento en {{city}}, {{country}}. Calcula tu ahorro con precios reales por galón y solicita tu cotización.">
   <meta name="theme-color" content="#0B2E6B">
-  <meta property="og:title" content="Wander Auto Gas — Maneja con GLP y ahorra en cada kilómetro">
-  <meta property="og:description" content="Conversión a GLP, diagnóstico y mantenimiento en Santo Domingo. Calcula tu ahorro y pide una cotización.">
+  <meta property="og:title" content="{{businessName}} — Maneja con GLP y gasta menos en cada galón">
+  <meta property="og:description" content="Conversión a GLP, diagnóstico y mantenimiento en {{city}}. Calcula tu ahorro y solicita una cotización.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" sizes="16x16" href="../assets/logo/favicon/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="../assets/logo/favicon/favicon-48x48.png">
-  <link rel="shortcut icon" href="../assets/logo/favicon/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/logo/favicon/apple-touch-icon.png">
-  <link rel="manifest" href="../assets/logo/favicon/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
-  <link rel="stylesheet" href="../tokens/tokens.css">
-  <link rel="stylesheet" href="styles.css">
+{{faviconLinks}}
+{{stylesTag}}
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <header class="site-header">
     <div class="container nav-bar">
-      <a class="brand-mark" href="#top" aria-label="Wander Auto Gas — inicio">
-        <img class="brand-logo brand-logo-light" src="../assets/logo/logo-horizontal.svg" alt="Wander Auto Gas" width="1240" height="340">
-        <img class="brand-logo brand-logo-dark" src="../assets/logo/logo-horizontal-white.svg" alt="" width="1240" height="340">
+      <a class="brand-mark" href="#top" aria-label="{{businessName}} — inicio">
+        {{logoHeaderLight}}
+        {{logoHeaderDark}}
       </a>
       <nav class="nav-desktop" aria-label="Principal">
         <ul class="nav-list">
@@ -41,10 +32,32 @@
         </ul>
       </nav>
       <div class="nav-actions">
-        <button class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">Oscuro</button>
+        <button class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/>
+            <path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
         <a class="button button-primary button-sm nav-cta" href="#quote">Solicitar cotización</a>
         <details class="nav-mobile">
-          <summary aria-label="Abrir menú">Menú</summary>
+          <summary aria-label="Abrir menú">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16"/>
+              <path d="M4 12h16"/>
+              <path d="M4 18h16"/>
+            </svg>
+            <span class="menu-label">Menú</span>
+          </summary>
           <nav aria-label="Móvil">
             <ul class="nav-list nav-list-mobile">
               <li><a href="#services">Servicios</a></li>
@@ -66,41 +79,41 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="slash-motif" aria-hidden="true">///</p>
-          <h1 id="hero-title">Maneja con GLP y ahorra más de cada peso.</h1>
-          <p class="hero-lead">Conversión a GLP, diagnóstico y mantenimiento certificados en Santo Domingo. Instalamos el sistema, lo calibrarmos y te mostramos los números de combustible antes de que pagues un peso.</p>
+          <h1 id="hero-title">Maneja con GLP y gasta menos en cada galón.</h1>
+          <p class="hero-lead">Conversión a GLP, diagnóstico y mantenimiento en {{city}}. Instalamos el sistema, lo calibramos y te mostramos tus números antes de que pagues tu conversión.</p>
           <div class="hero-actions">
             <a class="button button-accent button-lg" href="#quote">Solicitar cotización</a>
             <a class="button button-ghost-light button-lg" href="#estimator">Calcular mi ahorro</a>
           </div>
           <dl class="hero-trust">
             <div>
-              <dt>Vehículos convertidos</dt>
-              <dd>1,800+</dd>
-            </div>
-            <div>
               <dt>Garantía de instalación</dt>
-              <dd>12 meses</dd>
+              <dd>{{warrantyMonths}} meses</dd>
             </div>
             <div>
-              <dt>Recuperación típica</dt>
-              <dd>4–6 meses</dd>
+              <dt>Recuperación estimada</dt>
+              <dd>{{heroPaybackMonths}}</dd>
+            </div>
+            <div>
+              <dt>Ahorro mensual ejemplo</dt>
+              <dd>{{heroMonthlySavings}}</dd>
             </div>
           </dl>
         </div>
         <aside class="cost-card" aria-label="Comparación de ejemplo de costos mensuales de combustible">
           <p class="cost-card-title">Ejemplo de un mes</p>
           <div class="cost-row">
-            <p class="cost-label">Gasolina</p>
-            <p class="cost-value">RD$ 58,000</p>
+            <p class="cost-label">Gasolina regular</p>
+            <p class="cost-value">{{heroGasolineCost}}</p>
             <div class="cost-bar cost-bar-gasoline" role="img" aria-label="Barra de costo de gasolina, ancho completo"></div>
           </div>
           <div class="cost-row">
             <p class="cost-label">GLP</p>
-            <p class="cost-value">RD$ 31,000</p>
-            <div class="cost-bar cost-bar-glp" role="img" aria-label="Barra de costo de GLP, aproximadamente la mitad"></div>
+            <p class="cost-value">{{heroGlpCost}}</p>
+            <div class="cost-bar cost-bar-glp" style="width: {{heroGlpBarWidth}};" role="img" aria-label="Barra de costo de GLP, {{heroGlpBarWidth}} del costo de gasolina"></div>
           </div>
-          <p class="cost-kept">Ahorras <span>RD$ 27,000</span> cada mes</p>
-          <p class="cost-note">2,000 km al mes a 10 L/100 km, gasolina a RD$ 290/L y GLP a RD$ 155/L. Los precios cambian — calcule los suyos abajo.</p>
+          <p class="cost-kept">Ahorras <span>{{heroMonthlySavings}}</span> cada mes</p>
+          <p class="cost-note">{{heroMonthlyKm}} km al mes a {{heroKmPerGallon}} km/gal, gasolina a {{fuelRegularPrice}}/gal y GLP a {{fuelGlpPrice}}/gal ({{heroExtraGlpPercent}}% extra en GLP). Precios del {{fuelDateLabel}}, cambian cada semana.</p>
         </aside>
       </div>
     </section>
@@ -109,32 +122,56 @@
       <div class="container">
         <div class="section-head">
           <h2 id="services-title">Servicios</h2>
-          <p>Un taller para toda la vida de tu sistema de GLP. Cada trabajo incluye un informe escrito y garantía.</p>
+          <p>Un taller para toda la vida de tu sistema de GLP. Cada trabajo incluye informe por escrito y garantía.</p>
         </div>
         <div class="service-grid">
           <article class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/><path d="M9 12h6"/></svg>
+            <span class="service-icon-wrap" aria-hidden="true">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/>
+                <path d="M3 20h12"/>
+                <path d="M7 8h4"/>
+                <path d="M14 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0v-5l-2-2"/>
+                <path d="M20 7V4"/>
+              </svg>
+            </span>
             <h3>Conversión a GLP</h3>
-            <p>Kit completo, tanque e instalación para vehículos de gasolina. Dimensionamos el tanque según tu forma de manejar, no según una venta.</p>
-            <p class="service-meta">Desde RD$ 45,000 · 1 día laborable</p>
+            <p>Kit completo, tanque e instalación para vehículos de gasolina. Dimensionamos el tanque según tu forma de manejar.</p>
+            <p class="service-meta">Desde {{serviceConversionPrice}} · 1 día laborable</p>
           </article>
           <article class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v3l2 2"/></svg>
+            <span class="service-icon-wrap" aria-hidden="true">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 14l4-4"/>
+                <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+                <path d="M7 20h10"/>
+                <circle cx="12" cy="14" r="1.5"/>
+              </svg>
+            </span>
             <h3>Diagnóstico</h3>
-            <p>Revisión de inyectores, sensores y cableado en el dinamómetro y en la carretera. Recibe la lista de fallas en lenguaje claro antes de que toquemos nada.</p>
-            <p class="service-meta">Desde RD$ 1,500 · Mismo día</p>
+            <p>Revisión de inyectores, sensores y cableado. Recibes la lista de fallas en lenguaje claro antes de que toquemos nada.</p>
+            <p class="service-meta">Desde {{serviceDiagnosisPrice}} · Mismo día</p>
           </article>
           <article class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>
+            <span class="service-icon-wrap" aria-hidden="true">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>
+              </svg>
+            </span>
             <h3>Mantenimiento</h3>
-            <p>Filtros, inyectores y servicio del reductor según un plan ajustado a tu kilometraje. El trabajo preventivo cuesta menos que una avería.</p>
-            <p class="service-meta">Desde RD$ 3,500 · 2–4 horas</p>
+            <p>Filtros, inyectores y servicio del reductor según un plan ajustado a tu kilometraje. Prevenir cuesta menos que una avería.</p>
+            <p class="service-meta">Desde {{serviceMaintenancePrice}} · 2–4 horas</p>
           </article>
           <article class="service-card">
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M10 3h4"/><path d="M12 8v4"/><path d="m10 10 2 2 2-2"/></svg>
+            <span class="service-icon-wrap" aria-hidden="true">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
             <h3>Inspección de tanque y calibración</h3>
-            <p>Inspección certificada del tanque, prueba de presión y calibración del mapa de combustible para que el motor funcione limpio con GLP desde el primer día.</p>
-            <p class="service-meta">Desde RD$ 2,500 · Medio día</p>
+            <p>Revisión del tanque, prueba de presión y ajuste del mapa de combustible para que el motor funcione parejo con GLP.</p>
+            <p class="service-meta">Desde {{serviceInspectionPrice}} · Medio día</p>
           </article>
         </div>
       </div>
@@ -144,28 +181,28 @@
       <div class="container">
         <div class="section-head">
           <h2 id="how-title">Cómo funciona</h2>
-          <p>Cuatro pasos, la mayoría antes de que entregue las llaves.</p>
+          <p>Cuatro pasos, la mayoría antes de que entregues las llaves.</p>
         </div>
         <ol class="steps">
           <li class="step">
             <p class="step-number">1</p>
-            <h3>Solicite una cotización</h3>
-            <p>Cuéntanos el vehículo y cuántos kilómetros recorres. Recibes un precio fijo por escrito, incluyendo el kit y la garantía.</p>
+            <h3>Solicita una cotización</h3>
+            <p>Cuéntanos sobre tu vehículo y cuántos kilómetros recorres. Recibes un precio fijo por escrito, incluyendo el kit y la garantía.</p>
           </li>
           <li class="step">
             <p class="step-number">2</p>
-            <h3>Revisamos el vehículo</h3>
-            <p>Estado del motor, espacio disponible y carga eléctrica. Si un vehículo no es buen candidato para GLP, se lo decimos claro.</p>
+            <h3>Revisamos tu vehículo</h3>
+            <p>Revisamos el estado del motor, el espacio disponible y la carga eléctrica. Si tu vehículo no es buen candidato para GLP, te lo decimos claro.</p>
           </li>
           <li class="step">
             <p class="step-number">3</p>
             <h3>Instalamos y calibramos</h3>
-            <p>Técnicos certificados instalan tanque, reductor, inyectores y cableado, y luego calibramos el mapa de combustible en la carretera.</p>
+            <p>Instalamos tanque, reductor, inyectores y cableado, y luego calibramos el mapa de combustible en la carretera.</p>
           </li>
           <li class="step">
             <p class="step-number">4</p>
             <h3>Maneja y ahorra</h3>
-            <p>Recibe la tarjeta de garantía y un plan de mantenimiento. Cambie entre GLP y gasolina con un botón.</p>
+            <p>Recibes tu tarjeta de garantía y un plan de mantenimiento. Cambias entre GLP y gasolina con un botón.</p>
           </li>
         </ol>
       </div>
@@ -177,38 +214,45 @@
           <div class="estimator-copy">
             <p class="slash-motif" aria-hidden="true">///</p>
             <h2 id="estimator-title">Calcula tu ahorro</h2>
-            <p>Ingresa tus números de manejo y los precios actuales de combustible. La estimación se actualiza mientras escribes — sin registro ni llamada de ventas.</p>
-            <p class="estimator-note">El GLP suele costar cerca de la mitad de la gasolina por litro. La calculadora usa tu consumo de gasolina para ambos combustibles, así que tómalo como punto de partida.</p>
+            <p>Ingresa tus números de manejo y los precios por galón en tu zona. La estimación se actualiza mientras escribes, sin registro ni llamadas de ventas.</p>
+            <p class="estimator-note">Los precios iniciales corresponden al período {{fuelDateLabel}} (gasolina regular {{fuelRegularPrice}}/gal y GLP {{fuelGlpPrice}}/gal). Como cambian cada semana, puedes editar todos los campos.</p>
           </div>
           <form class="estimator-form" id="estimator-form" novalidate>
-            <div class="field">
-              <label for="monthly-km">Kilómetros por mes</label>
-              <input id="monthly-km" name="monthly-km" type="number" inputmode="numeric" min="0" max="20000" step="50" value="2000" required>
-            </div>
-            <div class="field">
-              <label for="consumption">Consumo (L / 100 km)</label>
-              <input id="consumption" name="consumption" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="10" required>
-            </div>
-            <div class="field">
-              <label for="gasoline-price">Precio de la gasolina (RD$ / L)</label>
-              <input id="gasoline-price" name="gasoline-price" type="number" inputmode="decimal" min="0" max="1000" step="1" value="290" required>
-            </div>
-            <div class="field">
-              <label for="glp-price">Precio del GLP (RD$ / L)</label>
-              <input id="glp-price" name="glp-price" type="number" inputmode="decimal" min="0" max="1000" step="1" value="155" required>
-            </div>
-            <div class="field">
-              <label for="conversion-cost">Costo de conversión (RD$)</label>
-              <input id="conversion-cost" name="conversion-cost" type="number" inputmode="numeric" min="0" max="200000" step="500" value="45000">
-              <p class="field-help">Se usa solo para la estimación de recuperación.</p>
+            <div class="field-grid">
+              <div class="field">
+                <label for="monthly-km">Kilómetros por mes</label>
+                <input id="monthly-km" name="monthly-km" type="number" inputmode="numeric" min="0" max="50000" step="50" value="{{defaultMonthlyKm}}" required>
+              </div>
+              <div class="field">
+                <label for="km-per-gallon">Rendimiento en gasolina (km / gal)</label>
+                <input id="km-per-gallon" name="km-per-gallon" type="number" inputmode="decimal" min="0" max="150" step="0.5" value="{{defaultKmPerGallon}}" required>
+              </div>
+              <div class="field">
+                <label for="gasoline-price">Gasolina (RD$ / galón)</label>
+                <input id="gasoline-price" name="gasoline-price" type="number" inputmode="decimal" min="0" max="2000" step="0.1" value="{{defaultGasolinePriceInput}}" required>
+              </div>
+              <div class="field">
+                <label for="glp-price">GLP (RD$ / galón)</label>
+                <input id="glp-price" name="glp-price" type="number" inputmode="decimal" min="0" max="2000" step="0.1" value="{{defaultGlpPriceInput}}" required>
+              </div>
+              <div class="field">
+                <label for="extra-glp">Consumo extra con GLP (%)</label>
+                <input id="extra-glp" name="extra-glp" type="number" inputmode="decimal" min="0" max="100" step="1" value="{{defaultExtraGlpPercent}}">
+                <p class="field-help">Ajusta cuánto más consume tu motor con GLP.</p>
+              </div>
+              <div class="field">
+                <label for="conversion-cost">Costo de conversión (RD$)</label>
+                <input id="conversion-cost" name="conversion-cost" type="number" inputmode="numeric" min="0" max="500000" step="500" value="{{defaultConversionCost}}">
+                <p class="field-help">Se usa solo para estimar la recuperación.</p>
+              </div>
             </div>
             <div class="estimator-output" id="estimator-output" aria-live="polite">
-              <p class="output-row"><span>Costo con gasolina</span><span class="mono" id="out-gasoline">RD$ 58,000</span></p>
-              <p class="output-row"><span>Costo con GLP</span><span class="mono" id="out-glp">RD$ 31,000</span></p>
-              <p class="output-row output-savings"><span>Ahorra por mes</span><span class="mono" id="out-monthly">RD$ 27,000</span></p>
-              <p class="output-row"><span>Ahorra por año</span><span class="mono" id="out-yearly">RD$ 324,000</span></p>
-              <p class="output-row"><span>Recuperación</span><span class="mono" id="out-payback">1.7 meses</span></p>
-              <p class="estimator-hint" id="estimator-hint" hidden>Ingresa valores positivos para ver tu estimación.</p>
+              <p class="output-row"><span>Costo con gasolina</span><span class="mono" id="out-gasoline">{{heroGasolineCost}}</span></p>
+              <p class="output-row"><span>Costo con GLP</span><span class="mono" id="out-glp">{{heroGlpCost}}</span></p>
+              <p class="output-row output-savings"><span id="out-monthly-label">Ahorras por mes</span><span class="mono" id="out-monthly">{{heroMonthlySavings}}</span></p>
+              <p class="output-row"><span id="out-yearly-label">Ahorras por año</span><span class="mono" id="out-yearly">{{heroYearlySavings}}</span></p>
+              <p class="output-row"><span>Recuperación</span><span class="mono" id="out-payback">{{heroPaybackMonths}}</span></p>
+              <p class="estimator-hint" id="estimator-hint" hidden>Ingresa valores positivos en kilómetros, rendimiento y precios para ver tu estimación. El consumo extra y el costo no pueden ser negativos.</p>
               <p class="estimator-hint" id="estimator-noprice" hidden>Con estos precios el GLP no ahorra dinero. Revisa los precios de las estaciones cercanas e inténtalo de nuevo.</p>
             </div>
           </form>
@@ -220,8 +264,9 @@
       <div class="container">
         <div class="section-head">
           <h2 id="prices-title">Precios</h2>
-          <p>Precios iniciales para un vehículo estándar de gasolina. Su cotización por escrito queda fija una vez revisamos el vehículo.</p>
+          <p>Precios iniciales para un vehículo estándar de gasolina. Tu cotización por escrito queda fija una vez revisamos el vehículo.</p>
         </div>
+        {{samplePricesNote}}
         <div class="table-wrap">
           <table class="price-table">
             <thead>
@@ -234,48 +279,48 @@
             <tbody>
               <tr>
                 <th scope="row">Sedán — 4 cilindros</th>
-                <td>Kit, tanque de 55 L, instalación, calibración, tarjeta de garantía</td>
-                <td class="mono">RD$ 45,000</td>
+                <td data-label="Incluido">Kit, tanque de 55 L, instalación, calibración, tarjeta de garantía</td>
+                <td class="mono" data-label="Desde">{{priceSedan}}</td>
               </tr>
               <tr>
                 <th scope="row">Camioneta o pickup</th>
-                <td>Kit, tanque de 70–80 L, instalación, calibración, tarjeta de garantía</td>
-                <td class="mono">RD$ 58,000</td>
+                <td data-label="Incluido">Kit, tanque de 70–80 L, instalación, calibración, tarjeta de garantía</td>
+                <td class="mono" data-label="Desde">{{pricePickup}}</td>
               </tr>
               <tr>
                 <th scope="row">Furgoneta o comercial</th>
-                <td>Kit, tanque según la ruta, instalación, calibración, tarjeta de garantía</td>
-                <td class="mono">RD$ 72,000</td>
+                <td data-label="Incluido">Kit, tanque según tu ruta, instalación, calibración, tarjeta de garantía</td>
+                <td class="mono" data-label="Desde">{{priceVan}}</td>
               </tr>
               <tr>
                 <th scope="row">Solo diagnóstico</th>
-                <td>Revisión completa del sistema de GLP, informe de fallas por escrito</td>
-                <td class="mono">RD$ 1,500</td>
+                <td data-label="Incluido">Revisión completa del sistema de GLP e informe de fallas por escrito</td>
+                <td class="mono" data-label="Desde">{{serviceDiagnosisPrice}}</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Los precios son ejemplos en pesos dominicanos y no incluyen impuestos. Las conversiones diésel se cotizan individualmente.</p>
+        <p class="table-note">Precios en pesos dominicanos; no incluyen impuestos. Las conversiones diésel se cotizan de forma individual.</p>
       </div>
     </section>
 
     <section class="section section-sunken" id="why-us" aria-labelledby="why-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="why-title">Por qué los conductores cambian con Wander</h2>
+          <h2 id="why-title">Por qué los conductores cambian con {{businessName}}</h2>
         </div>
         <div class="why-grid">
           <article>
-            <h3>Instalación certificada</h3>
-            <p>Cada tanque se prueba a presión y cada instalación se inspecciona antes de que el vehículo salga. Las revisiones de seguridad no son un extra.</p>
+            <h3>Revisión antes de entregar</h3>
+            <p>Probamos presión, conexiones y calibración antes de que tu vehículo salga del taller. Puedes solicitar la documentación del kit y del tanque.</p>
           </article>
           <article>
-            <h3>Garantía de 12 meses</h3>
-            <p>El kit, el tanque y la instalación están cubiertos por 12 meses. Si algo falla, lo reparamos — no paga dos veces.</p>
+            <h3>Garantía de {{warrantyMonths}} meses</h3>
+            <p>El kit, el tanque y la instalación están cubiertos por {{warrantyMonths}} meses. Si algo falla, lo reparamos — no pagas dos veces.</p>
           </article>
           <article>
             <h3>Precio fijo por escrito</h3>
-            <p>La cotización que aprueba es el precio que paga. Sin sorpresas al recoger, sin ventas adicionales durante la instalación.</p>
+            <p>La cotización que apruebas es el precio que pagas. Sin sorpresas al recoger ni cargos adicionales durante la instalación.</p>
           </article>
         </div>
       </div>
@@ -289,23 +334,23 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>¿Es seguro el GLP en un vehículo?</summary>
-            <p>Sí, cuando se instala y se inspecciona correctamente. El GLP es más pesado que el aire, así que se disipa hacia abajo, y nuestros tanques se prueban a presión antes de cada instalación. Una inspección certificada cada 24 meses lo mantiene así.</p>
+            <p>Sí, cuando se instala y se inspecciona correctamente. Probamos presión y conexiones antes de cada entrega y recomendamos revisiones periódicas para mantener el sistema en buen estado.</p>
           </details>
           <details class="faq-item">
-            <summary>¿Es legal la conversión a GLP en República Dominicana?</summary>
-            <p>Sí. La conversión es legal cuando el kit y el tanque están certificados y el vehículo pasa la inspección. Nosotros nos encargamos de la documentación de certificación en cada instalación.</p>
+            <summary>¿Qué documentación se entrega para circular con GLP?</summary>
+            <p>Los requisitos pueden variar según la normativa vigente en República Dominicana. Pídenos la documentación del kit y del tanque al cotizar para que la revises antes de instalar.</p>
           </details>
           <details class="faq-item">
-            <summary>¿Cuánto más recorro con un tanque?</summary>
-            <p>Espera un consumo de 20–30% mayor que con gasolina, pero a cerca de la mitad de precio por litro. La mayoría de los conductores ahorra 40–50% por kilómetro. Usa la calculadora de arriba con tus propios números.</p>
+            <summary>¿Cuánto rinde el GLP comparado con la gasolina?</summary>
+            <p>El GLP suele consumir entre 15% y 25% más galones que la gasolina, pero cuesta bastante menos por galón. Usa la calculadora de arriba con el rendimiento de tu vehículo y los precios actuales.</p>
           </details>
           <details class="faq-item">
             <summary>¿Puedo seguir usando gasolina?</summary>
-            <p>Sí. Un interruptor en el tablero te permite cambiar entre GLP y gasolina al instante, así que nunca te quedas varado si una estación de GLP está cerrada.</p>
+            <p>Sí. Un interruptor en el tablero te permite cambiar entre GLP y gasolina al instante, así que no te quedas varado si una estación de GLP está cerrada.</p>
           </details>
           <details class="faq-item">
             <summary>¿Con qué frecuencia necesita mantenimiento un sistema de GLP?</summary>
-            <p>Filtros e inyectores cada 15,000–20,000 km, y una inspección completa cada 24 meses. Te entregamos el plan con tu tarjeta de garantía.</p>
+            <p>Filtros e inyectores cada 15,000–20,000 km y una inspección completa periódica. Te entregamos el plan junto con tu tarjeta de garantía.</p>
           </details>
         </div>
       </div>
@@ -314,16 +359,17 @@
     <section class="section section-sunken" id="quote" aria-labelledby="quote-title">
       <div class="container quote-grid">
         <div class="quote-copy">
-          <h2 id="quote-title">Solicite una cotización</h2>
-          <p>Cuéntanos de tu vehículo y te respondemos dentro de un día laborable con un precio fijo. Sin compromiso y sin presión.</p>
+          <h2 id="quote-title">Solicita una cotización</h2>
+          <p>Cuéntanos de tu vehículo y te respondemos en un día laborable con un precio fijo. Sin compromiso y sin presión.</p>
           <ul class="contact-list">
-            <li><span>Teléfono</span> <a class="mono" href="tel:+18095550100">+1 (809) 555-0100</a></li>
-            <li><span>Correo</span> <a href="mailto:info@wanderautogas.example">info@wanderautogas.example</a></li>
-            <li><span>Horario</span> Lunes a sábado, 8:00–18:00</li>
-            <li><span>Taller</span> Calle Principal 12, Santo Domingo, República Dominicana</li>
+            <li><span>Teléfono</span> <a class="mono" href="{{phoneHref}}">{{phone}}</a></li>
+            <li><span>Correo</span> <a href="{{emailHref}}">{{email}}</a></li>
+            <li><span>Horario</span> {{hours}}</li>
+            <li><span>Ciudad</span> {{city}}, {{country}}</li>
+            {{addressListItem}}
           </ul>
         </div>
-        <form class="quote-form" id="quote-form" novalidate>
+        <form class="quote-form" id="quote-form" data-whatsapp="{{whatsappDigits}}" data-business-name="{{businessName}}" novalidate>
           <div class="field">
             <label for="quote-name">Nombre</label>
             <input id="quote-name" name="name" type="text" maxlength="80" autocomplete="name" required>
@@ -332,7 +378,7 @@
           <div class="field">
             <label for="quote-phone">Teléfono</label>
             <input id="quote-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="809 555 0100" required>
-            <p class="field-help">Número dominicano, 10 dígitos.</p>
+            <p class="field-help">Número dominicano de 10 dígitos (809, 829 u 849).</p>
             <p class="field-error" id="error-phone" hidden>Ingresa un número de teléfono dominicano válido de 10 dígitos.</p>
           </div>
           <div class="field">
@@ -354,12 +400,15 @@
           </div>
           <div class="field">
             <label for="quote-message">Mensaje <span class="field-optional">(opcional)</span></label>
-            <textarea id="quote-message" name="message" rows="4" maxlength="500" placeholder="¿Cuántos kilómetros recorre cada mes?"></textarea>
+            <textarea id="quote-message" name="message" rows="4" maxlength="500" placeholder="¿Cuántos kilómetros recorres cada mes?"></textarea>
           </div>
           <button class="button button-accent button-lg" type="submit">Enviar mi solicitud</button>
+          <noscript>
+            <p class="field-help noscript-note">Para enviar tu solicitud sin JavaScript, llámanos al <a class="mono" href="{{phoneHref}}">{{phone}}</a> o escríbenos a <a href="{{emailHref}}">{{email}}</a>.</p>
+          </noscript>
           <div class="alert alert-success" id="quote-success" hidden>
             <p><strong>Solicitud lista.</strong> Toca el botón siguiente para enviarla por WhatsApp.</p>
-            <a class="button button-primary" id="whatsapp-link" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+            <a class="button button-primary" id="whatsapp-link" href="{{defaultWhatsappHref}}" target="_blank" rel="noopener">Abrir WhatsApp</a>
           </div>
         </form>
       </div>
@@ -369,8 +418,8 @@
   <footer class="site-footer" id="contact">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img class="brand-logo-footer" src="../assets/logo/logo-horizontal-white.svg" alt="Wander Auto Gas" width="1240" height="340">
-        <p>Conversión a GLP, diagnóstico y mantenimiento en Santo Domingo.</p>
+        {{logoFooter}}
+        <p>Conversión a GLP, diagnóstico y mantenimiento en {{city}}.</p>
       </div>
       <nav aria-label="Pie de página">
         <p class="footer-heading">Explorar</p>
@@ -384,17 +433,22 @@
       </nav>
       <div class="footer-contact">
         <p class="footer-heading">Contacto</p>
-        <p>Calle Principal 12<br>Santo Domingo, República Dominicana</p>
-        <p><a class="mono" href="tel:+18095550100">+1 (809) 555-0100</a><br>
-        <a href="mailto:info@wanderautogas.example">info@wanderautogas.example</a></p>
-        <p>Lunes a sábado, 8:00–18:00</p>
+        <p>{{addressFooterLine}}{{city}}, {{country}}</p>
+        <p><a class="mono" href="{{phoneHref}}">{{phone}}</a><br>
+        <a href="{{emailHref}}">{{email}}</a></p>
+        <p>{{hours}}</p>
       </div>
     </div>
     <div class="container footer-legal">
-      <p>© 2026 Wander Auto Gas, S.R.L. Todos los precios mostrados son ejemplos en pesos dominicanos.</p>
+      <p>© 2026 {{legalName}}{{footerSampleNote}}</p>
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <nav class="mobile-action-bar" aria-label="Acciones rápidas">
+    <a class="button button-ghost button-sm" href="{{phoneHref}}">Llamar</a>
+    <a class="button button-accent button-sm" href="#quote">Cotizar</a>
+  </nav>
+
+{{scriptTag}}
 </body>
 </html>

@@ -33,8 +33,9 @@ Colors are anchored to samples from the brand logo (`#B5000B` red accent, `#0107
 | Token | Hex | Role |
 | :--- | :--- | :--- |
 | `accent-700` | `#8C0008` | Accent button hover |
-| `accent-600` | `#B5000B` | Secondary CTA, triple slash motif, error state |
+| `accent-600` | `#B5000B` | Secondary CTA, triple slash motif, error state (light) |
 | `accent-500` | `#D61E2A` | Bright red accent highlight |
+| `accent-300` | `#FF8A93` | Accent and error text on dark surfaces (WCAG AA) |
 | `accent-100` | `#FBE3E5` | Error badge background |
 | `accent-50` | `#FDF0F1` | Subtle error tint |
 
@@ -46,7 +47,8 @@ Colors are anchored to samples from the brand logo (`#B5000B` red accent, `#0107
 | `white` | `#FFFFFF` | Headings on dark, text on navy/red actions |
 | `neutral-900` | `#1C2536` | Strong UI text |
 | `neutral-700` | `#46536B` | Body copy on light surfaces |
-| `neutral-500` | `#7C8AA3` | Muted captions and helper text on light |
+| `neutral-600` | `#55637A` | Muted text on light surfaces (`--text-muted`, WCAG AA) |
+| `neutral-500` | `#7C8AA3` | Decorative borders and disabled UI accents only (not body text) |
 | `neutral-300` | `#C3CEDD` | Input borders |
 | `neutral-200` | `#DCE3EE` | Hairline dividers and card borders |
 | `neutral-100` | `#EDF1F7` | Body copy on dark surfaces, subtle light fills |
@@ -61,16 +63,17 @@ Colors are anchored to samples from the brand logo (`#B5000B` red accent, `#0107
 | `error` | `#B5000B` | Validation errors, critical alerts (reuses `accent-600`) |
 | `info` | `#12408F` | Technical notes, diagnostic status (reuses `brand-700`) |
 
-### Surfaces
+### Surfaces and theme scoping
 
-- **Light theme (`:root`)**: `surface-page` `#FFFFFF`, `surface-raised` `#FFFFFF`, `surface-sunken` `#F2F5FA`, `surface-border` `#DCE3EE`.
-- **Dark theme (`[data-theme="dark"]`)**: `surface-page` `#071C45`, `surface-raised` `#0B2E6B`, `surface-sunken` `#01071F`, `surface-border` `#1B3A75`. Body text uses `neutral-100` (`#EDF1F7`); headings use `#FFFFFF`.
+- **Light theme (`:root`, `[data-theme="light"]`)**: `surface-page` `#FFFFFF`, `surface-raised` `#FFFFFF`, `surface-sunken` `#F2F5FA`, `surface-border` `#DCE3EE`, `surface-swoosh` `linear-gradient(135deg, #01071F 0%, #0B2E6B 65%, #1B5FC4 100%)`. Body text uses `neutral-700` (`#46536B`); muted text uses `neutral-600` (`#55637A`); headings use `ink` (`#0A0F1A`).
+- **Dark theme (`[data-theme="dark"]` and `@media (prefers-color-scheme: dark)` when not forced light)**: `surface-page` `#071C45`, `surface-raised` `#0B2E6B`, `surface-sunken` `#01071F`, `surface-border` `#1B3A75`. Body text uses `neutral-100` (`#EDF1F7`); muted text uses `brand-300` (`#9DB4DC`); accent and error text use `accent-300` (`#FF8A93`); headings use `#FFFFFF`. Primary hover uses `brand-700` (`#12408F`) so white button text stays above 4.5:1.
+- **Scoped containers**: Both `[data-theme="light"]` and `[data-theme="dark"]` set `color: var(--text-body)`, `background-color: var(--surface-page)`, and `color-scheme` directly so isolated dark sections (such as the savings estimator) never inherit light-mode text colors.
 
 ### Color rules
 
 1. Navy (`brand-800` on light, `brand-600` on dark) is the primary action color.
 2. Red is reserved for accents, secondary CTAs, error indicators, and large display text only—never body copy.
-3. Body copy must use `ink` or `neutral-700` on light surfaces, and `neutral-100` on dark surfaces.
+3. Body copy must use `ink` or `neutral-700` on light surfaces, and `neutral-100` on dark surfaces. Muted copy must use `neutral-600` (`--text-muted`) on light surfaces and `brand-300` on dark surfaces so contrast meets WCAG 2.2 AA.
 
 ---
 
@@ -172,10 +175,10 @@ Maximum content width is `1200px` at `lg` (`1024px`) and above, centered with ho
 2. **Badge / Chip**: Pill-shaped (`radius-full`) status and category indicators using semantic or neutral tints.
 3. **Service Card**: `surface-raised` container with `radius-lg`, `surface-border`, clear title, concise description, and mono price/duration metadata.
 4. **Input / Select / Textarea**: `radius-md`, `44px` minimum height, explicit `<label>`, helper text, and clear error state with `error` border and message.
-5. **Top Navigation**: Mobile-first header with brand lockup and a `44px` menu toggle (`<details>` or CSS-only drawer/menu on small screens) expanding to horizontal links at `md` (`768px`) and above.
+5. **Top Navigation**: Mobile-first header with brand lockup (34px high on mobile, 44px on desktop), a `44px` icon-only sun/moon theme toggle, and a `44px` menu toggle (`<details>` drawer below `1024px`) expanding to horizontal links and CTA at `lg` (`1024px`) and above.
 6. **Section Header**: `h2` in Archivo italic with an optional `///` triple red slash motif (maximum one accent per screen).
 7. **Alert**: Status banner supporting `success`, `warning`, `error`, and `info` with a left accent border and high-contrast text.
-8. **Pricing / Quote Table**: Responsive table with `JetBrains Mono` for prices and measurements, clear column headers, and example-only disclaimer.
+8. **Pricing / Quote Table**: Responsive table with `JetBrains Mono` for prices and measurements, clear column headers, and example-only disclaimer. Stacks into labeled rows below `600px` so it reads without horizontal scrolling.
 9. **Price Display**: Dedicated `JetBrains Mono` formatting (`tabular-nums`) for currency and technical figures.
 10. **Footer**: Grounded dark or sunken surface with navigation links and placeholder contact details.
 

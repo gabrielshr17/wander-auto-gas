@@ -1,0 +1,35 @@
+{
+  "name": "Wander Auto Gas",
+  "legalName": "Wander Auto Gas, S.R.L.",
+  "phone": "+1 (809) 555-0100",
+  "whatsapp": "18095550100",
+  "email": "info@wanderautogas.example",
+  "city": "Santo Domingo",
+  "country": "República Dominicana",
+  "address": "",
+  "hours": "Lunes a sábado, 8:00–18:00",
+  "warrantyMonths": 12,
+  "isSample": true,
+  "fuel": {
+    "regular": 317.50,
+    "glp": 135.20,
+    "dateLabel": "19 al 25 de diciembre de 2026"
+  },
+  "estimatorDefaults": {
+    "monthlyKm": 2000,
+    "kmPerGallon": 35,
+    "extraGlpPercent": 15,
+    "conversionCost": 45000
+  },
+  "services": {
+    "conversion": 45000,
+    "diagnosis": 1500,
+    "maintenance": 3500,
+    "inspection": 2500
+  },
+  "vehiclePrices": {
+    "sedan": 45000,
+    "pickup": 58000,
+    "van": 72000
+  }
+}
