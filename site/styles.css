@@ -212,7 +212,7 @@ ol {
 
 .brand-logo {
   display: block;
-  height: 34px;
+  height: 46px;
   width: auto;
   max-width: 170px;
 }
@@ -1026,7 +1026,7 @@ ol {
 
 .brand-logo-footer {
   display: block;
-  height: 40px;
+  height: 72px;
   width: auto;
 }
 
@@ -1187,7 +1187,7 @@ ol {
   }
 
   .brand-logo {
-    height: 40px;
+    height: 50px;
   }
 
   .section {
@@ -1250,7 +1250,7 @@ ol {
 
 @media (min-width: 1024px) {
   .brand-logo {
-    height: 40px;
+    height: 52px;
   }
 
   .nav-desktop {
@@ -1317,7 +1317,7 @@ ol {
 
 @media (min-width: 1200px) {
   .brand-logo {
-    height: 44px;
+    height: 58px;
   }
 
   .nav-list a {
@@ -1441,7 +1441,7 @@ ol {
   }
 
   .brand-logo {
-    height: 42px;
+    height: 60px;
     width: auto;
     max-width: none;
   }

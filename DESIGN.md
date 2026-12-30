@@ -156,7 +156,7 @@ Maximum content width is `1200px` at `lg` (`1024px`) and above, centered with ho
 - **Prohibited modifications**: Never recolor, stretch, outline, add drop shadows, or place the logo over busy photography.
 - **Single-color contexts**: Provide flat-color and monochrome (all-navy or all-white) versions for embroidery, decals, and single-ink print.
 - **Legal suffix**: `,S.R.L.` is for legal and statutory documents only. Omit `,S.R.L.` from product and UI lockups.
-- **Vector source**: Production-ready transparent SVGs live in `assets/logo/` — `logo.svg` (primary, navy gradient), `logo-horizontal.svg` (header/UI, no `,S.R.L.`), `logo-icon.svg` (mark only), `logo-flat.svg` (flat navy, single-color safe), `logo-mono.svg` (single color via `currentColor`), `logo-white.svg` (reversed for dark surfaces). All letterforms are vector paths, so no font is required to render them. The original 678x678 JPEG is retained for reference only.
+- **Vector source**: Production-ready transparent SVGs live in `assets/logo/` — `logo.svg` (primary, navy gradient), `logo-horizontal.svg` (header/UI, no `,S.R.L.`), `logo-icon.svg` (mark only), `logo-flat.svg` (flat navy, single-color safe), `logo-mono.svg` (single color via `currentColor`), `logo-white.svg` (reversed for dark surfaces). They are traced from the original JPEG by `tools/trace_logo.py`. All letterforms are vector paths, so no font is required to render them. The original 678x678 JPEG is retained for reference only.
 
 ---
 

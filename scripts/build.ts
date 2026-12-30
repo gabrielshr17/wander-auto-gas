@@ -538,9 +538,9 @@ async function main(): Promise<void> {
     ...baseValues,
     faviconLinks: siteFavicons,
     stylesTag: '  <link rel="stylesheet" href="styles.css">',
-    logoHeaderLight: `<img class="brand-logo brand-logo-light" src="assets/logo-horizontal.svg" alt="${baseValues.businessName}" width="1240" height="340">`,
-    logoHeaderDark: `<img class="brand-logo brand-logo-dark" src="assets/logo-horizontal-white.svg" alt="${baseValues.businessName}" width="1240" height="340">`,
-    logoFooter: `<img class="brand-logo-footer" src="assets/logo-horizontal-white.svg" alt="${baseValues.businessName}" width="1240" height="340">`,
+    logoHeaderLight: `<img class="brand-logo brand-logo-light" src="assets/logo-horizontal.svg" alt="${baseValues.businessName}" width="661" height="237">`,
+    logoHeaderDark: `<img class="brand-logo brand-logo-dark" src="assets/logo-horizontal-white.svg" alt="${baseValues.businessName}" width="661" height="237">`,
+    logoFooter: `<img class="brand-logo-footer" src="assets/logo-horizontal-white.svg" alt="${baseValues.businessName}" width="661" height="237">`,
     scriptTag: '  <script src="main.js" defer></script>',
   });
   writeFileSync(path.join(DIST_SITE_DIR, "index.html"), siteHtml, "utf8");

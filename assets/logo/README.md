@@ -1,10 +1,10 @@
 # Wander Auto Gas — logo SVGs
 
-Transparent vector redraw of the original logo. The swoosh mark is hand-built Bézier geometry; the wordmark is Archivo Italic rendered as true vector paths, so no font is needed to display any file. Colors match the sampled palette in `DESIGN.md` (`#B5000B` red, `#01071F` deep navy).
+Transparent vectors traced from the original `logoWanderAutoGas.jpg`, so shapes and lettering match the real logo. The source is a 678x678 JPEG: for large print (signs, vehicle wraps) ask whoever designed the logo for the original vector file.
 
 | File | Use |
 | --- | --- |
-| `logo.svg` | Primary stacked lockup, light backgrounds |
+| `logo.svg` | Primary lockup with `,S.R.L.`, light backgrounds |
 | `logo-horizontal.svg` | Headers and UI, no `,S.R.L.` |
 | `logo-icon.svg` | Mark only — favicon, app icon, social avatar |
 | `logo-flat.svg` | Flat navy, no gradients — embroidery, decals, single-ink print |
@@ -20,11 +20,12 @@ Rendered from `logo-icon-square.svg`: `favicon-16x16.png`, `favicon-32x32.png`, 
 
 ## Regenerate
 
-From `tools/`:
-
 ```
-python build_logo.py
+pip install pillow numpy potracer
+python tools/trace_logo.py <path to logoWanderAutoGas.jpg>
+cd tools
 node render.mjs
+node build_favicons.mjs
 ```
 
-`build_logo.py` shapes text with HarfBuzz (`uharfbuzz`) and extracts glyph outlines with `fonttools` from `tools/fonts/Archivo-Italic.ttf`. `render.mjs` rasterizes previews with `@resvg/resvg-js`.
+`build_favicons.mjs` writes the PNG files; `favicon.ico` is assembled from them with Pillow. `tools/build_logo.py` is the earlier hand-drawn generator and would overwrite these files: do not run it.
