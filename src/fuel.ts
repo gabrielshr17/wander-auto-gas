@@ -43,12 +43,17 @@ const MONTH_TO_NUMBER: Readonly<Record<string, number>> = {
 };
 
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const ANCHOR_RE =
+  /precios\s+actualizados\s+correspondientes\s+a\s+la\s+semana\s+del\s+/i;
 const WEEK_SAME_MONTH_RE =
-  /semana\s+del\s+(\d{1,2})\s+al\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})/i;
+  /^(\d{1,2})\s+al\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+del?\s+(\d{4})\b/i;
 const WEEK_DIFF_MONTH_RE =
-  /semana\s+del\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+al\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})/i;
+  /^(\d{1,2})\s+de\s+([a-záéíóú]+)\s+al\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+del?\s+(\d{4})\b/i;
 const WEEK_DIFF_YEAR_RE =
-  /semana\s+del\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})\s+al\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})/i;
+  /^(\d{1,2})\s+de\s+([a-záéíóú]+)\s+del?\s+(\d{4})\s+al\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+del?\s+(\d{4})\b/i;
+const REGULAR_PRICE_RE = /\$\s*([\d,]+(?:\.\d+)?)\s+Gasolina\s+Regular\b/i;
+const GLP_PRICE_RE =
+  /\$\s*([\d,]+(?:\.\d+)?)\s+Gas\s+Licuado\s+de\s+Petr[oó]le[oó]\s*\(GLP\)/i;
 
 interface DateParts {
   readonly year: number;
@@ -114,6 +119,9 @@ function monthName(month: number): string {
 
 function stripTagsAndNormalize(fragment: string): string {
   return fragment
+    .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, " ")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
@@ -121,32 +129,25 @@ function stripTagsAndNormalize(fragment: string): string {
     .trim();
 }
 
-function parsePriceCell(rowHtml: string, fuelName: string): number {
-  const cellMatches = rowHtml.matchAll(/<td\b([^>]*)>([\s\S]*?)<\/td>/gi);
-  for (const match of cellMatches) {
-    const attrs = match[1] ?? "";
-    const content = match[2] ?? "";
-    if (!/\bclass\s*=\s*(?:"[^"]*\bprice\b[^"]*"|'[^']*\bprice\b[^']*'|price\b)/i.test(attrs)) {
-      continue;
-    }
-    const text = stripTagsAndNormalize(content);
-    const priceMatch = text.match(/RD\$\s*([\d,]+(?:\.\d+)?)/i);
-    if (!priceMatch || !priceMatch[1]) {
-      throw new Error(`Precio inválido para "${fuelName}": "${text}"`);
-    }
-    const numeric = Number(priceMatch[1].replaceAll(",", ""));
-    if (!Number.isFinite(numeric) || numeric <= 0) {
-      throw new Error(`Precio fuera de formato para "${fuelName}": "${text}"`);
-    }
-    return numeric;
+function parsePriceMatch(
+  section: string,
+  pattern: RegExp,
+  fuelName: string,
+): number {
+  const match = pattern.exec(section);
+  const raw = match?.[1];
+  if (!raw) {
+    throw new Error(`No se encontró el precio de "${fuelName}" en la página`);
   }
-  throw new Error(`No se encontró celda con clase "price" para "${fuelName}"`);
+  const numeric = Number(raw.replaceAll(",", ""));
+  if (!Number.isFinite(numeric) || numeric <= 0) {
+    throw new Error(`Precio inválido para "${fuelName}": "${raw}"`);
+  }
+  return numeric;
 }
 
-function parseWeekRange(html: string): { weekStart: string; weekEnd: string } {
-  const normalized = stripTagsAndNormalize(html);
-
-  const diffYear = WEEK_DIFF_YEAR_RE.exec(normalized);
+function parseWeekRange(section: string): { weekStart: string; weekEnd: string } {
+  const diffYear = WEEK_DIFF_YEAR_RE.exec(section);
   if (diffYear) {
     const startDay = Number(diffYear[1]);
     const startMonth = monthFromName(diffYear[2] ?? "");
@@ -162,22 +163,23 @@ function parseWeekRange(html: string): { weekStart: string; weekEnd: string } {
     return { weekStart, weekEnd };
   }
 
-  const diffMonth = WEEK_DIFF_MONTH_RE.exec(normalized);
+  const diffMonth = WEEK_DIFF_MONTH_RE.exec(section);
   if (diffMonth) {
     const startDay = Number(diffMonth[1]);
     const startMonth = monthFromName(diffMonth[2] ?? "");
     const endDay = Number(diffMonth[3]);
     const endMonth = monthFromName(diffMonth[4] ?? "");
-    const year = Number(diffMonth[5]);
-    const weekStart = toIsoDate(year, startMonth, startDay, "inicio de semana");
-    const weekEnd = toIsoDate(year, endMonth, endDay, "fin de semana");
+    const endYear = Number(diffMonth[5]);
+    const startYear = startMonth > endMonth ? endYear - 1 : endYear;
+    const weekStart = toIsoDate(startYear, startMonth, startDay, "inicio de semana");
+    const weekEnd = toIsoDate(endYear, endMonth, endDay, "fin de semana");
     if (weekStart > weekEnd) {
       throw new Error(`Rango de semana inválido: ${weekStart} > ${weekEnd}`);
     }
     return { weekStart, weekEnd };
   }
 
-  const sameMonth = WEEK_SAME_MONTH_RE.exec(normalized);
+  const sameMonth = WEEK_SAME_MONTH_RE.exec(section);
   if (sameMonth) {
     const startDay = Number(sameMonth[1]);
     const endDay = Number(sameMonth[2]);
@@ -195,44 +197,18 @@ function parseWeekRange(html: string): { weekStart: string; weekEnd: string } {
 }
 
 export function parseFuelPage(html: string): FuelData {
-  const tableMatch = /<table\b[^>]*>([\s\S]*?)<\/table>/i.exec(html);
-  const tableHtml = tableMatch?.[1];
-  if (!tableHtml) {
-    throw new Error("No se encontró la tabla de precios en la página");
+  const normalized = stripTagsAndNormalize(html);
+  const anchorMatch = ANCHOR_RE.exec(normalized);
+  if (!anchorMatch) {
+    throw new Error(
+      'No se encontró el ancla "Precios actualizados correspondientes a la semana del"',
+    );
   }
 
-  let regular: number | undefined;
-  let glp: number | undefined;
-
-  const rowMatches = tableHtml.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi);
-  for (const rowMatch of rowMatches) {
-    const rowHtml = rowMatch[1] ?? "";
-    const firstCellMatch = /<td\b[^>]*>([\s\S]*?)<\/td>/i.exec(rowHtml);
-    if (!firstCellMatch) {
-      continue;
-    }
-    const label = stripTagsAndNormalize(firstCellMatch[1] ?? "");
-    if (label === "Gasolina Regular") {
-      if (regular !== undefined) {
-        throw new Error('Se encontró más de una fila para "Gasolina Regular"');
-      }
-      regular = parsePriceCell(rowHtml, label);
-    } else if (label === "GLP") {
-      if (glp !== undefined) {
-        throw new Error('Se encontró más de una fila para "GLP"');
-      }
-      glp = parsePriceCell(rowHtml, label);
-    }
-  }
-
-  if (regular === undefined) {
-    throw new Error('No se encontró la fila "Gasolina Regular" en la tabla principal');
-  }
-  if (glp === undefined) {
-    throw new Error('No se encontró la fila "GLP" en la tabla principal');
-  }
-
-  const { weekStart, weekEnd } = parseWeekRange(html);
+  const section = normalized.slice(anchorMatch.index + anchorMatch[0].length);
+  const { weekStart, weekEnd } = parseWeekRange(section);
+  const regular = parsePriceMatch(section, REGULAR_PRICE_RE, "Gasolina Regular");
+  const glp = parsePriceMatch(section, GLP_PRICE_RE, "GLP");
 
   return {
     regular,

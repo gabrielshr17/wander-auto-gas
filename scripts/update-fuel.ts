@@ -8,7 +8,7 @@ import {
   validateFuel,
 } from "../src/fuel.ts";
 
-const SOURCE_URL = "https://combustibles.do/precios-combustibles";
+const SOURCE_URL = "https://micm.gob.do/";
 const USER_AGENT = "fuel-price-updater";
 const TIMEOUT_MS = 30_000;
 

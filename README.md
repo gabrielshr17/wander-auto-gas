@@ -20,7 +20,7 @@ Weekly prices live in `data/fuel.json` (`regular`, `glp`, `weekStart`, `weekEnd`
 npm run precios
 ```
 
-- `npm run precios` runs `scripts/update-fuel.ts`, fetches `https://combustibles.do/precios-combustibles` once (30 s timeout), parses and validates the prices with `src/fuel.ts`, and updates `data/fuel.json` only when values change.
+- `npm run precios` runs `scripts/update-fuel.ts`, fetches `https://micm.gob.do/` once (30 s timeout), parses and validates the prices with `src/fuel.ts`, and updates `data/fuel.json` only when values change.
 - Validation enforces `regular` in `150..600`, `glp` in `80..300`, a maximum change of 15% per price compared to the stored value, and `weekStart <= today <= weekEnd` in `America/Santo_Domingo`.
 - On GitHub Actions (`.github/workflows/publish.yml`), the workflow runs every Saturday and Sunday at 14:00 UTC and on manual dispatch (plus on pushes to `main` without re-fetching prices). If `data/fuel.json` changes, the workflow commits it back to `main`.
 - If an update fails (source unreachable, HTML changed, stale week, out-of-range value, or a real price jump larger than 15%), the script exits with code 1 without modifying `data/fuel.json` so the published site stays unchanged. Update `data/fuel.json` manually (using ISO `YYYY-MM-DD` dates) and push to `main`.

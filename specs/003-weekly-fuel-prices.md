@@ -8,8 +8,8 @@ Como dueño de Wander Auto Gas, quiero que la web muestre los precios de la sema
 
 ## Fuente
 
-- `https://combustibles.do/precios-combustibles` (no oficial, cita al MICM). Su `robots.txt` permite la página y prohíbe `/api/`, que no se usa.
-- La página oficial del MICM no muestra los precios de la semana en su HTML, así que no sirve como fuente automática.
+- Portada oficial del MICM, `https://micm.gob.do/`, bloque "Precios actualizados correspondientes a la semana del ...". Responde 200 a los servidores de GitHub (probado el 30 de diciembre de 2026).
+- La fuente anterior, `combustibles.do`, respondía 403 a GitHub y se descartó.
 - Se hace una petición por ejecución.
 
 ## Requisitos

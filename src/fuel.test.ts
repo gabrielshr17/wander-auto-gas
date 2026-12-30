@@ -8,34 +8,53 @@ import {
   type FuelData,
 } from "./fuel.ts";
 
-function buildFixture(weekText: string, regular = "RD$ 317.50", glp = "RD$ 135.20"): string {
+function buildFixture(
+  weekText: string,
+  options: {
+    readonly regular?: string;
+    readonly glp?: string;
+    readonly glpLabel?: string;
+  } = {},
+): string {
+  const regular = options.regular ?? "$317.50";
+  const glp = options.glp ?? "$135.20";
+  const glpLabel = options.glpLabel ?? "Gas Licuado de Petroleó (GLP)";
   return `
     <html>
       <body>
-        <table>
-          <thead><tr><th>Combustible</th><th>Precio</th><th>Anterior</th><th>Cambio</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><a href="/precio-gasolina-hoy">Gasolina Regular</a></td>
-              <td class="price">${regular}</td>
-              <td>${regular}</td>
-              <td class="flat">-</td>
-            </tr>
-            <tr>
-              <td><a href="/precio-glp-hoy">GLP</a></td>
-              <td class="price">${glp}</td>
-              <td>${glp}</td>
-              <td class="flat">-</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="muted">Precios por galón, semana del ${weekText}. Variación semanal.</p>
-        <table>
-          <tbody>
-            <tr><td>Gasolina Regular</td><td class="price">RD$ 999.99</td></tr>
-            <tr><td>GLP</td><td class="price">RD$ 888.88</td></tr>
-          </tbody>
-        </table>
+        <header>
+          <div>$999.99<br><p>Gasolina Regular</p></div>
+          <div>$888.88<br><p>Gas Licuado de Petróleo (GLP)</p></div>
+        </header>
+        <section class="elementor-section">
+          <div class="elementor-widget-container">
+            <p>Precios actualizados correspondientes a la semana del ${weekText}</p>
+          </div>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <text>$111.11 Gasolina Regular</text>
+            <path d="M0 0h24v24H0z" />
+          </svg>
+          <ul class="elementor-icon-list-items">
+            <li class="elementor-icon-list-item">
+              <span class="elementor-icon-list-text"><div style="margin-top:25px">$362.10<br><p style="font-size:13px">Gasolina Premium</p></div></span>
+            </li>
+            <li class="elementor-icon-list-item">
+              <span class="elementor-icon-list-text"><div style="margin-top:25px">$322.10<br><p style="font-size:13px">Gasoil Óptimo</p></div></span>
+            </li>
+            <li class="elementor-icon-list-item">
+              <span class="elementor-icon-list-text"><div style="margin-top:25px">${glp}<br><p style="font-size:13px">${glpLabel}</p></div></span>
+            </li>
+            <li class="elementor-icon-list-item">
+              <span class="elementor-icon-list-text"><div style="margin-top:25px">${regular}<br><p style="font-size:13px">Gasolina Regular</p></div></span>
+            </li>
+            <li class="elementor-icon-list-item">
+              <span class="elementor-icon-list-text"><div style="margin-top:25px">$270.80<br><p style="font-size:13px">Gasoil Regular</p></div></span>
+            </li>
+            <li class="elementor-icon-list-item">
+              <span class="elementor-icon-list-text"><div style="margin-top:25px">$43.97<br><p style="font-size:13px">Gas Natural (GNL-GNC)</p></div></span>
+            </li>
+          </ul>
+        </section>
       </body>
     </html>
   `;
@@ -49,7 +68,17 @@ const baseFuel: FuelData = {
 };
 
 describe("parseFuelPage", () => {
-  it("parses a year-crossing week and ignores the historical table below", () => {
+  it("parses a year-crossing week with single trailing year and ignores content before the anchor", () => {
+    const html = buildFixture("26 de diciembre al 01 de enero del 2027");
+    expect(parseFuelPage(html)).toEqual({
+      regular: 317.5,
+      glp: 135.2,
+      weekStart: "2026-12-26",
+      weekEnd: "2027-01-01",
+    });
+  });
+
+  it("parses a year-crossing week when both dates include the year", () => {
     const html = buildFixture("26 de diciembre de 2026 al 1 de enero de 2027");
     expect(parseFuelPage(html)).toEqual({
       regular: 317.5,
@@ -69,8 +98,25 @@ describe("parseFuelPage", () => {
     });
   });
 
-  it("parses a same-month week", () => {
-    const html = buildFixture("19 al 25 de diciembre de 2026");
+  it("parses a same-month week with del or de before the year", () => {
+    expect(parseFuelPage(buildFixture("19 al 25 de diciembre del 2026"))).toEqual({
+      regular: 317.5,
+      glp: 135.2,
+      weekStart: "2026-12-19",
+      weekEnd: "2026-12-25",
+    });
+    expect(parseFuelPage(buildFixture("19 al 25 de diciembre de 2026"))).toEqual({
+      regular: 317.5,
+      glp: 135.2,
+      weekStart: "2026-12-19",
+      weekEnd: "2026-12-25",
+    });
+  });
+
+  it("accepts both Petroleó and Petróleo spellings for GLP", () => {
+    const html = buildFixture("19 al 25 de diciembre del 2026", {
+      glpLabel: "Gas Licuado de Petróleo (GLP)",
+    });
     expect(parseFuelPage(html)).toEqual({
       regular: 317.5,
       glp: 135.2,
@@ -81,9 +127,8 @@ describe("parseFuelPage", () => {
 
   it("handles newlines, extra spaces, and thousands commas", () => {
     const html = buildFixture(
-      "26 de diciembre\n   de 2026   al\n 1 de enero de 2027",
-      "RD$ 1,234.50",
-      "RD$ 1,050.25",
+      "26 de diciembre\n   al\n 01 de enero   del\n 2027",
+      { regular: "$1,234.50", glp: "$1,050.25" },
     );
     expect(parseFuelPage(html)).toEqual({
       regular: 1234.5,
@@ -93,50 +138,42 @@ describe("parseFuelPage", () => {
     });
   });
 
-  it("requires exact fuel row names", () => {
-    const html = `
-      <table>
-        <tbody>
-          <tr><td><a href="/a">Gasolina Regular Especial</a></td><td class="price">RD$ 317.50</td></tr>
-          <tr><td><a href="/b">GLP</a></td><td class="price">RD$ 135.20</td></tr>
-        </tbody>
-      </table>
-      <p>semana del 19 al 25 de diciembre de 2026</p>
+  it("does not confuse Gasolina Regular with Gasoil Regular or GLP with Gas Natural", () => {
+    const onlyOtherFuels = `
+      <p>Precios actualizados correspondientes a la semana del 19 al 25 de diciembre del 2026</p>
+      <span><div>$270.80<br><p>Gasoil Regular</p></div></span>
+      <span><div>$43.97<br><p>Gas Natural (GNL-GNC)</p></div></span>
     `;
-    expect(() => parseFuelPage(html)).toThrow(/Gasolina Regular/);
+    expect(() => parseFuelPage(onlyOtherFuels)).toThrow(/Gasolina Regular/);
+
+    const missingGlp = `
+      <p>Precios actualizados correspondientes a la semana del 19 al 25 de diciembre del 2026</p>
+      <span><div>$317.50<br><p>Gasolina Regular</p></div></span>
+      <span><div>$270.80<br><p>Gasoil Regular</p></div></span>
+      <span><div>$43.97<br><p>Gas Natural (GNL-GNC)</p></div></span>
+    `;
+    expect(() => parseFuelPage(missingGlp)).toThrow(/GLP/);
   });
 
-  it("throws when table, GLP row, price cell, or week text is missing", () => {
-    expect(() => parseFuelPage("<p>sin tabla</p>")).toThrow(/tabla/i);
-
-    const noGlp = `
-      <table><tbody>
-        <tr><td>Gasolina Regular</td><td class="price">RD$ 317.50</td></tr>
-      </tbody></table>
-      <p>semana del 19 al 25 de diciembre de 2026</p>
-    `;
-    expect(() => parseFuelPage(noGlp)).toThrow(/GLP/);
-
-    const noPriceClass = `
-      <table><tbody>
-        <tr><td>Gasolina Regular</td><td>RD$ 317.50</td></tr>
-        <tr><td>GLP</td><td class="price">RD$ 135.20</td></tr>
-      </tbody></table>
-      <p>semana del 19 al 25 de diciembre de 2026</p>
-    `;
-    expect(() => parseFuelPage(noPriceClass)).toThrow(/price/);
+  it("throws when anchor, prices, or week range are missing", () => {
+    expect(() => parseFuelPage("<p>sin ancla</p>")).toThrow(/ancla/i);
 
     const noWeek = `
-      <table><tbody>
-        <tr><td>Gasolina Regular</td><td class="price">RD$ 317.50</td></tr>
-        <tr><td>GLP</td><td class="price">RD$ 135.20</td></tr>
-      </tbody></table>
+      <p>Precios actualizados correspondientes a la semana del proximamente</p>
+      <span><div>$317.50<br><p>Gasolina Regular</p></div></span>
+      <span><div>$135.20<br><p>Gas Licuado de Petroleó (GLP)</p></div></span>
     `;
     expect(() => parseFuelPage(noWeek)).toThrow(/semana/i);
+
+    const noRegular = `
+      <p>Precios actualizados correspondientes a la semana del 19 al 25 de diciembre del 2026</p>
+      <span><div>$135.20<br><p>Gas Licuado de Petroleó (GLP)</p></div></span>
+    `;
+    expect(() => parseFuelPage(noRegular)).toThrow(/Gasolina Regular/);
   });
 
   it("throws on invalid calendar dates in the week range", () => {
-    const html = buildFixture("28 al 31 de febrero de 2026");
+    const html = buildFixture("28 al 31 de febrero del 2026");
     expect(() => parseFuelPage(html)).toThrow(/inválida/i);
   });
 });
