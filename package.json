@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "pdf": "node scripts/pdf.ts",
+    "precios": "node scripts/update-fuel.ts",
     "test": "vitest run",
     "e2e": "npm run build && playwright test",
     "typecheck": "tsc --noEmit",

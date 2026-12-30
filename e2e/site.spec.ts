@@ -1,7 +1,22 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { calculateSavings } from "../src/estimator.ts";
+import { formatDop, formatDopDecimal, formatMonths } from "../src/format.ts";
+import { formatWeekLabel, parseStoredFuel } from "../src/fuel.ts";
+
+interface BusinessData {
+  readonly whatsapp: string;
+  readonly isSample: boolean;
+  readonly estimatorDefaults: {
+    readonly monthlyKm: number;
+    readonly kmPerGallon: number;
+    readonly extraGlpPercent: number;
+    readonly conversionCost: number;
+  };
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_URL = pathToFileURL(
@@ -10,6 +25,13 @@ const SITE_URL = pathToFileURL(
 const STANDALONE_URL = pathToFileURL(
   path.join(ROOT, "dist", "wander-auto-gas-standalone.html"),
 ).href;
+
+const business = JSON.parse(
+  readFileSync(path.join(ROOT, "business.json"), "utf8"),
+) as BusinessData;
+const fuel = parseStoredFuel(
+  JSON.parse(readFileSync(path.join(ROOT, "data", "fuel.json"), "utf8")) as unknown,
+);
 
 const OVERFLOW_WIDTHS = [320, 375, 768, 1440] as const;
 const AXE_WIDTHS = [375, 768, 1440] as const;
@@ -89,6 +111,46 @@ test("estimator updates on input and reports no-savings clearly", async ({
 }) => {
   await page.goto(SITE_URL, { waitUntil: "load" });
 
+  const expectedWeek = formatWeekLabel(fuel.weekStart, fuel.weekEnd);
+  await expect(page.locator(".estimator-note")).toContainText(expectedWeek);
+  await expect(page.locator(".estimator-note")).toContainText(
+    formatDopDecimal(fuel.regular),
+  );
+  await expect(page.locator(".estimator-note")).toContainText(
+    formatDopDecimal(fuel.glp),
+  );
+
+  const expectedEstimate = calculateSavings({
+    kmPerMonth: business.estimatorDefaults.monthlyKm,
+    kmPerGallon: business.estimatorDefaults.kmPerGallon,
+    gasolinePrice: fuel.regular,
+    glpPrice: fuel.glp,
+    extraGlpPercent: business.estimatorDefaults.extraGlpPercent,
+    conversionCost: business.estimatorDefaults.conversionCost,
+  });
+  expect(expectedEstimate.status).not.toBe("invalid");
+  if (expectedEstimate.status !== "invalid") {
+    await expect(page.locator("#out-gasoline")).toHaveText(
+      formatDop(expectedEstimate.gasolineCost),
+    );
+    await expect(page.locator("#out-glp")).toHaveText(
+      formatDop(expectedEstimate.glpCost),
+    );
+    await expect(page.locator("#out-monthly")).toHaveText(
+      formatDop(expectedEstimate.monthlySavings),
+    );
+    await expect(page.locator("#out-yearly")).toHaveText(
+      formatDop(expectedEstimate.yearlySavings),
+    );
+    if (expectedEstimate.status === "savings") {
+      const expectedPayback =
+        expectedEstimate.paybackMonths === null
+          ? "Ya recuperado"
+          : formatMonths(expectedEstimate.paybackMonths);
+      await expect(page.locator("#out-payback")).toHaveText(expectedPayback);
+    }
+  }
+
   const initialMonthly = await page.locator("#out-monthly").textContent();
   await page.locator("#monthly-km").fill("3000");
   const updatedMonthly = await page.locator("#out-monthly").textContent();
@@ -125,7 +187,8 @@ test("quote form rejects empty fields and builds WhatsApp link when valid", asyn
   await expect(page.locator("#quote-success")).toBeVisible();
   const href = await page.locator("#whatsapp-link").getAttribute("href");
   expect(href).not.toBeNull();
-  expect(href).toContain("https://wa.me/18095550100?text=");
+  const whatsappDigits = business.whatsapp.replace(/\D/g, "");
+  expect(href).toContain(`https://wa.me/${whatsappDigits}?text=`);
   expect(href).toContain(encodeURIComponent("Toyota Hilux 2020"));
 
   await page.locator("#quote-vehicle").fill("Honda Civic 2021");

@@ -10,11 +10,6 @@
   "hours": "Lunes a sábado, 8:00–18:00",
   "warrantyMonths": 12,
   "isSample": true,
-  "fuel": {
-    "regular": 317.50,
-    "glp": 135.20,
-    "dateLabel": "19 al 25 de diciembre de 2026"
-  },
   "estimatorDefaults": {
     "monthlyKm": 2000,
     "kmPerGallon": 35,

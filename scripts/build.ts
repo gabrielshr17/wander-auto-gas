@@ -11,13 +11,12 @@ import {
   formatMonths,
   formatTelHref,
 } from "../src/format.ts";
+import {
+  formatWeekLabel,
+  parseStoredFuel,
+  type FuelData,
+} from "../src/fuel.ts";
 import { buildWhatsAppUrl } from "../src/quote.ts";
-
-interface BusinessFuel {
-  readonly regular: number;
-  readonly glp: number;
-  readonly dateLabel: string;
-}
 
 interface BusinessEstimatorDefaults {
   readonly monthlyKm: number;
@@ -51,7 +50,6 @@ interface BusinessConfig {
   readonly hours: string;
   readonly warrantyMonths: number;
   readonly isSample: boolean;
-  readonly fuel: BusinessFuel;
   readonly estimatorDefaults: BusinessEstimatorDefaults;
   readonly services: BusinessServices;
   readonly vehiclePrices: BusinessVehiclePrices;
@@ -172,7 +170,6 @@ function loadBusinessConfig(): BusinessConfig {
     throw new Error("business.json must contain a JSON object");
   }
 
-  const fuel = requireObject(raw, "fuel");
   const defaults = requireObject(raw, "estimatorDefaults");
   const services = requireObject(raw, "services");
   const vehiclePrices = requireObject(raw, "vehiclePrices");
@@ -189,11 +186,6 @@ function loadBusinessConfig(): BusinessConfig {
     hours: requireString(raw, "hours"),
     warrantyMonths: requireNumber(raw, "warrantyMonths"),
     isSample: requireBoolean(raw, "isSample"),
-    fuel: {
-      regular: requireNumber(fuel, "regular"),
-      glp: requireNumber(fuel, "glp"),
-      dateLabel: requireString(fuel, "dateLabel"),
-    },
     estimatorDefaults: {
       monthlyKm: requireNumber(defaults, "monthlyKm"),
       kmPerGallon: requireNumber(defaults, "kmPerGallon"),
@@ -212,6 +204,13 @@ function loadBusinessConfig(): BusinessConfig {
       van: requireNumber(vehiclePrices, "van"),
     },
   };
+}
+
+function loadFuelData(): FuelData {
+  const raw: unknown = JSON.parse(
+    readText(path.join(ROOT, "data", "fuel.json")),
+  );
+  return parseStoredFuel(raw);
 }
 
 function buildFontCss(): {
@@ -332,19 +331,22 @@ function formatWhatsappDisplay(digits: string): string {
   return `+${digits}`;
 }
 
-function buildBaseValues(config: BusinessConfig): Record<string, string> {
+function buildBaseValues(
+  config: BusinessConfig,
+  fuel: FuelData,
+): Record<string, string> {
   const estimate = calculateSavings({
     kmPerMonth: config.estimatorDefaults.monthlyKm,
     kmPerGallon: config.estimatorDefaults.kmPerGallon,
-    gasolinePrice: config.fuel.regular,
-    glpPrice: config.fuel.glp,
+    gasolinePrice: fuel.regular,
+    glpPrice: fuel.glp,
     extraGlpPercent: config.estimatorDefaults.extraGlpPercent,
     conversionCost: config.estimatorDefaults.conversionCost,
   });
 
   if (estimate.status === "invalid") {
     throw new Error(
-      "business.json estimatorDefaults and fuel prices produce an invalid estimate",
+      "business.json estimatorDefaults and data/fuel.json produce an invalid estimate",
     );
   }
 
@@ -397,15 +399,18 @@ function buildBaseValues(config: BusinessConfig): Record<string, string> {
     country: escapeHtml(config.country),
     hours: escapeHtml(config.hours),
     warrantyMonths: escapeHtml(String(config.warrantyMonths)),
-    fuelRegularPrice: escapeHtml(formatDopDecimal(config.fuel.regular)),
-    fuelGlpPrice: escapeHtml(formatDopDecimal(config.fuel.glp)),
-    fuelDateLabel: escapeHtml(config.fuel.dateLabel),
+    fuelRegularPrice: escapeHtml(formatDopDecimal(fuel.regular)),
+    fuelGlpPrice: escapeHtml(formatDopDecimal(fuel.glp)),
+    fuelDateLabel: escapeHtml(formatWeekLabel(fuel.weekStart, fuel.weekEnd)),
     defaultMonthlyKm: escapeHtml(String(config.estimatorDefaults.monthlyKm)),
     defaultKmPerGallon: escapeHtml(
       String(config.estimatorDefaults.kmPerGallon),
     ),
-    defaultGasolinePriceInput: escapeHtml(config.fuel.regular.toFixed(2)),
-    defaultGlpPriceInput: escapeHtml(config.fuel.glp.toFixed(2)),
+    defaultGasolinePriceInput: escapeHtml(fuel.regular.toFixed(2)),
+    defaultGlpPriceInput: escapeHtml(fuel.glp.toFixed(2)),
+    robotsMeta: config.isSample
+      ? '  <meta name="robots" content="noindex">\n'
+      : "",
     defaultExtraGlpPercent: escapeHtml(
       String(config.estimatorDefaults.extraGlpPercent),
     ),
@@ -485,12 +490,13 @@ async function bundleScript(): Promise<string> {
 
 async function main(): Promise<void> {
   const config = loadBusinessConfig();
+  const fuel = loadFuelData();
   const template = readText(path.join(SITE_DIR, "index.html"));
   const tokensCss = readText(path.join(ROOT, "tokens", "tokens.css")).trim();
   const siteCss = readText(path.join(SITE_DIR, "styles.css")).trim();
   const fonts = buildFontCss();
   const scriptCode = await bundleScript();
-  const baseValues = buildBaseValues(config);
+  const baseValues = buildBaseValues(config, fuel);
 
   rmSync(DIST_SITE_DIR, { recursive: true, force: true });
   mkdirSync(DIST_FONTS_DIR, { recursive: true });

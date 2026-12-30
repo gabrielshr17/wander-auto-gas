@@ -16,6 +16,7 @@ Todos los cambios importantes del sitio web de Wander Auto Gas se registran aqu�
 - Las fuentes ahora se incluyen localmente en el sitio sin depender de servidores externos.
 
 ### Agregado
+- Actualización semanal automática de precios de combustible en `data/fuel.json` con validación de rango, variación máxima de 15% y semana vigente (`src/fuel.ts`, `npm run precios`), publicación en GitHub Pages mediante `.github/workflows/publish.yml` y etiqueta `noindex` mientras `isSample` esté en `true`.
 - Archivo único `business.json` para actualizar teléfono, WhatsApp, correo, horario, dirección, precios de combustible y tarifas desde un solo lugar.
 - Aviso automático de "precios de ejemplo" mientras `isSample` esté en `true`, y ocultamiento automático de la línea de dirección si se deja vacía.
 - Validación de teléfonos dominicanos (809, 829 y 849) con mensaje listo para WhatsApp.
