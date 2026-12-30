@@ -9,6 +9,7 @@
   <meta property="og:title" content="{{businessName}} — Maneja con GLP y gasta menos en cada galón">
   <meta property="og:description" content="Conversión a GLP, diagnóstico y mantenimiento en {{city}}. Calcula tu ahorro y solicita una cotización.">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
 {{faviconLinks}}
 {{stylesTag}}
 </head>
@@ -71,6 +72,7 @@
           </nav>
         </details>
       </div>
+      <p class="print-only print-header-meta">{{city}}, {{country}} · <span class="mono">{{phone}}</span></p>
     </div>
   </header>
 
@@ -95,8 +97,8 @@
               <dd>{{heroPaybackMonths}}</dd>
             </div>
             <div>
-              <dt>Ahorro mensual ejemplo</dt>
-              <dd>{{heroMonthlySavings}}</dd>
+              <dt>Ciudad</dt>
+              <dd>{{city}}</dd>
             </div>
           </dl>
         </div>
@@ -116,6 +118,7 @@
           <p class="cost-note">{{heroMonthlyKm}} km al mes a {{heroKmPerGallon}} km/gal, gasolina a {{fuelRegularPrice}}/gal y GLP a {{fuelGlpPrice}}/gal ({{heroExtraGlpPercent}}% extra en GLP). Precios del {{fuelDateLabel}}, cambian cada semana.</p>
         </aside>
       </div>
+      <p class="container print-only print-cover-footer">Precios de combustible del {{fuelDateLabel}} · Gasolina regular {{fuelRegularPrice}}/gal · GLP {{fuelGlpPrice}}/gal</p>
     </section>
 
     <section class="section" id="services" aria-labelledby="services-title">
@@ -342,7 +345,7 @@
           </details>
           <details class="faq-item">
             <summary>¿Cuánto rinde el GLP comparado con la gasolina?</summary>
-            <p>El GLP suele consumir entre 15% y 25% más galones que la gasolina, pero cuesta bastante menos por galón. Usa la calculadora de arriba con el rendimiento de tu vehículo y los precios actuales.</p>
+            <p>El GLP suele consumir entre 10% y 20% más galones que la gasolina, pero cuesta bastante menos por galón. Usa la calculadora de arriba con el rendimiento de tu vehículo y los precios actuales.</p>
           </details>
           <details class="faq-item">
             <summary>¿Puedo seguir usando gasolina?</summary>
@@ -434,8 +437,9 @@
       <div class="footer-contact">
         <p class="footer-heading">Contacto</p>
         <p>{{addressFooterLine}}{{city}}, {{country}}</p>
-        <p><a class="mono" href="{{phoneHref}}">{{phone}}</a><br>
-        <a href="{{emailHref}}">{{email}}</a></p>
+        <p><span class="print-only">Tel.: </span><a class="mono" href="{{phoneHref}}">{{phone}}</a><br>
+        <span class="print-only">WhatsApp: <a class="mono" href="{{defaultWhatsappHref}}">{{whatsappDisplay}}</a><br></span>
+        <span class="print-only">Correo: </span><a href="{{emailHref}}">{{email}}</a></p>
         <p>{{hours}}</p>
       </div>
     </div>

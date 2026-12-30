@@ -2,7 +2,7 @@
 
 Todos los cambios importantes del sitio web de Wander Auto Gas se registran aquí.
 
-## [2.0.0] - 2026-12-30
+## [Sin publicar]
 
 ### Cambiado
 - La calculadora de ahorro ahora usa **galones** (como se vende el combustible en República Dominicana) e incluye un campo editable para el consumo extra del GLP.

@@ -253,6 +253,12 @@ function initQuoteForm(): void {
   const whatsappNumber = form.dataset.whatsapp ?? "";
   const businessName = form.dataset.businessName ?? "";
 
+  const hideSuccess = (): void => {
+    successBox.hidden = true;
+  };
+  form.addEventListener("input", hideSuccess);
+  form.addEventListener("change", hideSuccess);
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 

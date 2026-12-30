@@ -7,6 +7,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_URL = pathToFileURL(
   path.join(ROOT, "dist", "site", "index.html"),
 ).href;
+const STANDALONE_URL = pathToFileURL(
+  path.join(ROOT, "dist", "wander-auto-gas-standalone.html"),
+).href;
 
 const OVERFLOW_WIDTHS = [320, 375, 768, 1440] as const;
 const AXE_WIDTHS = [375, 768, 1440] as const;
@@ -124,6 +127,65 @@ test("quote form rejects empty fields and builds WhatsApp link when valid", asyn
   expect(href).not.toBeNull();
   expect(href).toContain("https://wa.me/18095550100?text=");
   expect(href).toContain(encodeURIComponent("Toyota Hilux 2020"));
+
+  await page.locator("#quote-vehicle").fill("Honda Civic 2021");
+  await expect(page.locator("#quote-success")).toBeHidden();
+});
+
+test("price table cells align on the same row at 1280px", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(SITE_URL, { waitUntil: "load" });
+
+  const rows = page.locator(".price-table tbody tr");
+  const rowCount = await rows.count();
+  expect(rowCount).toBeGreaterThan(0);
+
+  for (let i = 0; i < rowCount; i += 1) {
+    const tops = await rows
+      .nth(i)
+      .locator("th, td")
+      .evaluateAll((cells) =>
+        cells.map((cell) => cell.getBoundingClientRect().top),
+      );
+    expect(tops).toHaveLength(3);
+    const firstTop = tops[0];
+    expect(firstTop).toBeDefined();
+    for (const top of tops) {
+      expect(Math.abs(top - (firstTop ?? 0))).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test("standalone file loads cleanly offline and estimator updates", async ({
+  page,
+}) => {
+  const consoleErrors: string[] = [];
+  const externalRequests: string[] = [];
+
+  page.on("console", (msg) => {
+    if (msg.type() === "error") {
+      consoleErrors.push(msg.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    consoleErrors.push(error.message);
+  });
+  page.on("request", (request) => {
+    const url = request.url();
+    if (!url.startsWith("file://") && !url.startsWith("data:")) {
+      externalRequests.push(url);
+    }
+  });
+
+  await page.goto(STANDALONE_URL, { waitUntil: "load" });
+  expect(externalRequests).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+
+  const initialMonthly = await page.locator("#out-monthly").textContent();
+  await page.locator("#monthly-km").fill("3000");
+  const updatedMonthly = await page.locator("#out-monthly").textContent();
+  expect(updatedMonthly).not.toBe(initialMonthly);
+  expect(updatedMonthly).toContain("RD$");
 });
 
 test("mobile menu closes after clicking a link and on Escape", async ({
